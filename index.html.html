@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#07130f" />
+<title>RMRP WIKI — неофициальная база знаний</title>
+<style>
+:root{--bg:#080d18;--panel:#101827;--panel2:#141f31;--line:#25334a;--text:#eef4ff;--muted:#91a1bb;--cyan:#62e5dc;--blue:#6c8cff;--purple:#a68bff;--gold:#ffcf70;--red:#ff7f8e;--shadow:0 18px 50px #0005}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 70% -20%,#193358 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.shell{display:grid;grid-template-columns:258px minmax(0,1fr);min-height:100vh}.sidebar{position:sticky;top:0;height:100vh;padding:24px 16px;border-right:1px solid var(--line);background:#09111feF;display:flex;flex-direction:column;z-index:5}.brand{display:flex;align-items:center;gap:12px;padding:4px 10px 24px}.brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(140deg,var(--cyan),#467bff);display:grid;place-items:center;color:#071321;font-weight:950;box-shadow:0 8px 26px #62e5dc35}.brand-name{font-weight:900;letter-spacing:1.6px;font-size:15px}.brand-sub{font-size:10px;color:var(--muted);letter-spacing:2px}.nav-label{font-size:10px;color:#6d7f9b;text-transform:uppercase;letter-spacing:1.7px;padding:12px 12px 7px}.nav{display:grid;gap:5px}.nav button{border:1px solid transparent;text-align:left;background:transparent;color:#aab8cf;padding:10px 12px;border-radius:11px;display:flex;align-items:center;gap:11px;transition:.18s}.nav button:hover,.nav button.active{background:#17243a;border-color:#2b3c58;color:#fff}.nav button.active{box-shadow:inset 3px 0 var(--cyan)}.nav .ico{width:21px;text-align:center;font-size:16px}.side-bottom{margin-top:auto}.side-note{border:1px solid var(--line);background:#101a2a;border-radius:13px;padding:13px;color:var(--muted);font-size:11px}.side-note b{color:#dce7f8;display:block;margin-bottom:4px}.main{min-width:0}.topbar{height:74px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;gap:18px;background:#0a1220c9;backdrop-filter:blur(15px);position:sticky;top:0;z-index:4}.crumb{color:var(--muted);font-size:13px}.crumb strong{color:var(--text)}.top-actions{display:flex;align-items:center;gap:10px}.search-wrap{position:relative;width:min(360px,38vw)}.search-wrap input{width:100%;background:#111c2c;border:1px solid #293953;color:var(--text);padding:10px 14px 10px 38px;border-radius:11px;outline:none}.search-wrap input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #62e5dc18}.search-icon{position:absolute;left:13px;top:8px;color:#7f91ae}.server-select{background:#111c2c;border:1px solid #293953;color:#e5edfc;padding:10px 12px;border-radius:11px;outline:none;max-width:180px}.content{max-width:1400px;margin:0 auto;padding:32px 34px 70px}.view{display:none;animation:fade .25s ease}.view.active{display:block}@keyframes fade{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}.eyebrow{display:flex;align-items:center;gap:9px;color:var(--cyan);font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:800}.eyebrow:before{content:"";width:23px;height:1px;background:var(--cyan)}h1{font-size:clamp(34px,5vw,56px);line-height:1.03;letter-spacing:-2px;margin:13px 0 14px}h2{font-size:26px;letter-spacing:-.7px;margin:0 0 8px}h3{font-size:17px;margin:0 0 6px}.lead{max-width:670px;color:#9eafc9;font-size:16px;margin:0}.hero{position:relative;overflow:hidden;border:1px solid #2c4161;border-radius:23px;padding:36px;background:linear-gradient(115deg,#15283f 0%,#101b2c 60%,#171d37 100%);box-shadow:var(--shadow)}.hero:after{content:"WIKI";position:absolute;right:2%;bottom:-43px;font-weight:1000;font-size:clamp(120px,24vw,280px);letter-spacing:-16px;color:#d9faff08;pointer-events:none}.hero-inner{position:relative;z-index:1;max-width:720px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.btn{border:1px solid #344966;background:#1a2a41;color:#eaf3ff;padding:11px 16px;border-radius:10px;font-weight:750;transition:.18s}.btn.primary{background:var(--cyan);border-color:var(--cyan);color:#06151a}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn.ghost{background:#ffffff08}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 36px}.stat{background:#101a2a;border:1px solid var(--line);border-radius:14px;padding:16px}.stat strong{font-size:24px;display:block;letter-spacing:-1px}.stat span{font-size:12px;color:var(--muted)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:28px 0 15px}.section-head p{margin:0;color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{background:linear-gradient(145deg,#131f30,#101827);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0;transition:.2s;position:relative}.card.clickable{cursor:pointer}.card.clickable:hover{transform:translateY(-3px);border-color:#4b6a8e;box-shadow:0 14px 30px #0003}.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.card-icon{width:40px;height:40px;border-radius:12px;background:#1d3045;display:grid;place-items:center;font-size:19px}.tag{font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;padding:5px 8px;border-radius:20px;background:#16383a;color:var(--cyan)}.tag.blue{background:#202b4a;color:#a6b8ff}.tag.gold{background:#3a3020;color:var(--gold)}.tag.purple{background:#302747;color:#c7b2ff}.card p{color:var(--muted);font-size:13px;margin:7px 0 0}.card-foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #26354a;margin-top:15px;padding-top:12px;color:#91a3bd;font-size:11px}.arrow{color:var(--cyan);font-size:18px}.notice{display:flex;gap:13px;align-items:flex-start;border:1px solid #584b2e;background:#2c271c80;border-radius:14px;padding:15px 17px;color:#cbbd9e;margin:20px 0}.notice b{color:#ffdc91}.notice .nicon{font-size:18px}.page-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:5px 0 24px}.page-head p{margin:5px 0 0;color:var(--muted)}.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.chip{padding:8px 12px;border-radius:30px;background:#111c2c;border:1px solid #293953;color:#aebdd2;font-size:12px}.chip.active,.chip:hover{background:#18383d;border-color:#377b7a;color:var(--cyan)}.list{display:grid;gap:9px}.list-row{display:flex;align-items:center;gap:14px;background:#111b2b;border:1px solid var(--line);padding:14px 16px;border-radius:13px;cursor:pointer;transition:.15s}.list-row:hover{border-color:#54708f;background:#152338}.list-row .list-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:#1d2c43;font-size:18px;flex:0 0 auto}.list-row .list-copy{min-width:0;flex:1}.list-row p{margin:2px 0 0;color:var(--muted);font-size:12px}.list-row .list-meta{font-size:10px;color:#8192ac;white-space:nowrap}.detail{background:linear-gradient(145deg,#142238,#101827);border:1px solid #314765;border-radius:19px;padding:24px;max-width:900px}.detail-back{margin-bottom:20px}.detail h1{font-size:34px}.detail p{color:#acbad0}.detail h3{margin-top:22px}.detail ul{padding-left:20px;color:#b8c5d8}.detail li{margin:7px 0}.source-link{display:inline-flex;align-items:center;gap:8px;color:var(--cyan);border:1px solid #2c6567;background:#143236;padding:9px 13px;border-radius:9px;font-size:12px;font-weight:750;margin:5px 7px 5px 0}.source-link:hover{background:#1d4548}.empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed #34445d;border-radius:14px}.footer{border-top:1px solid var(--line);margin-top:42px;padding-top:22px;color:#70819b;font-size:11px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.mobile-menu{display:none}.mobile-nav{display:none}.small-note{color:#8495ad;font-size:11px}.quick-search-hint{margin-top:9px;color:#8294af;font-size:11px}.hide{display:none!important}
+@media(max-width:1050px){.shell{grid-template-columns:220px minmax(0,1fr)}.sidebar{padding:18px 12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.content{padding:26px 24px 60px}.topbar{padding:0 24px}}
+@media(max-width:720px){.shell{display:block}.sidebar{display:none}.topbar{height:auto;min-height:66px;padding:12px 15px;position:sticky}.crumb{display:none}.mobile-menu{display:block;background:transparent;color:#dce8f9;border:1px solid var(--line);border-radius:9px;padding:8px 10px}.top-actions{flex:1;justify-content:flex-end}.search-wrap{width:100%;max-width:230px}.server-select{max-width:126px;padding:9px 7px;font-size:11px}.content{padding:18px 14px 94px}.hero{padding:24px 20px;border-radius:18px}.hero:after{font-size:130px;bottom:-20px}.stats{grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0 28px}.stat{padding:12px}.stat strong{font-size:21px}.grid{grid-template-columns:1fr}.page-head{display:block}.page-head .btn{margin-top:14px}.mobile-nav{display:grid;position:fixed;bottom:0;left:0;right:0;z-index:10;grid-template-columns:repeat(5,1fr);padding:8px 5px calc(8px + env(safe-area-inset-bottom));background:#0b1423f2;border-top:1px solid var(--line);backdrop-filter:blur(15px)}.mobile-nav button{background:transparent;border:0;color:#8da0ba;font-size:10px;display:grid;gap:3px;justify-items:center;padding:5px 0}.mobile-nav button span:first-child{font-size:18px}.mobile-nav button.active{color:var(--cyan)}.list-row{padding:12px}.list-meta{display:none!important}.detail{padding:18px}.detail h1{font-size:27px}.footer{margin-top:30px}.hero h1{font-size:39px}}
+
+/* ── RMRP WIKI / editorial redesign ───────────────────────────── */
+:root{
+  --bg:#090c12;--panel:#10151e;--panel2:#151d29;--line:#263140;
+  --text:#f1f3f6;--muted:#9aa6b5;--cyan:#d7a85f;--blue:#8ba6c8;
+  --purple:#b19acb;--gold:#e5ba79;--red:#dc8d85;
+  --shadow:0 24px 70px #0008;
+}
+html{scroll-padding-top:90px}
+body{
+  background:
+    radial-gradient(ellipse at 82% 0%,#26324244 0,transparent 34%),
+    radial-gradient(ellipse at 8% 42%,#9d754012 0,transparent 30%),
+    #090c12;
+  color:var(--text);font-size:14px;letter-spacing:.005em;
+}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.13;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,#000,transparent 75%)}
+::selection{background:#d7a85f55;color:#fff}
+button,input,select{font-family:inherit}
+.shell{grid-template-columns:276px minmax(0,1fr);max-width:1800px;margin:0 auto}
+.sidebar{
+  padding:27px 18px 20px;background:#0b0f16f2;border-right:1px solid #222b38;
+  box-shadow:12px 0 40px #0002;backdrop-filter:blur(20px)
+}
+.brand{gap:13px;padding:3px 11px 33px}
+.brand-mark{
+  width:44px;height:44px;border-radius:14px;color:#17130d;
+  background:linear-gradient(145deg,#f0d19a,#b77e3d);font-size:22px;
+  box-shadow:0 8px 26px #d7a85f28;position:relative
+}
+.brand-mark:after{content:"";position:absolute;inset:4px;border:1px solid #ffffff80;border-radius:10px}
+.brand-name{font-size:14px;letter-spacing:2.1px;font-weight:850}
+.brand-sub{font-size:9px;letter-spacing:2.35px;color:#8491a2;margin-top:3px}
+.nav-label{font-size:9px;letter-spacing:2px;color:#687587;padding:13px 13px 9px}
+.nav{gap:4px}
+.nav button{position:relative;border:1px solid transparent;color:#aab4c1;padding:11px 13px;border-radius:10px;font-size:13px;transition:background .2s,border .2s,color .2s}
+.nav button:hover{background:#ffffff08;border-color:#ffffff0b;color:#f5f4f0}
+.nav button.active{background:linear-gradient(90deg,#d7a85f18,#d7a85f05);border-color:#d7a85f24;color:#f4d6a4;box-shadow:none}
+.nav button.active:before{content:"";position:absolute;left:-1px;top:10px;bottom:10px;width:2px;border-radius:3px;background:#d7a85f}
+.nav .ico{font-size:15px;color:#8794a5}
+.nav button.active .ico{color:#d7a85f}
+.side-bottom{margin-top:auto}
+.side-note{border:1px solid #303846;background:linear-gradient(145deg,#151b25,#10151d);border-radius:12px;padding:14px;color:#929eac;font-size:11px;line-height:1.55}
+.side-note b{font-size:11px;color:#e3e7ec;letter-spacing:.02em}
+.topbar{
+  height:76px;padding:0 clamp(22px,3vw,48px);background:#0b1018d9;
+  border-bottom:1px solid #222b38;backdrop-filter:blur(22px)
+}
+.crumb{font-size:12px;letter-spacing:.03em;color:#8491a1}
+.crumb strong{font-weight:650;color:#e8ebef}
+.top-actions{gap:11px}
+.search-wrap{width:min(390px,36vw)}
+.search-wrap input{
+  background:#121923;border:1px solid #303b4b;border-radius:9px;
+  color:#edf0f4;padding:11px 14px 11px 39px;font-size:12px;transition:.2s
+}
+.search-wrap input::placeholder{color:#758294}
+.search-wrap input:focus{border-color:#b78a4e;box-shadow:0 0 0 3px #d7a85f12}
+.search-icon{top:9px;color:#8794a5}
+.server-select{background:#121923;border:1px solid #303b4b;border-radius:9px;color:#e1e6ec;padding:10px 12px;font-size:12px;max-width:185px}
+.content{max-width:1510px;padding:38px clamp(22px,3vw,48px) 76px}
+.view{animation:fade .22s ease}
+.eyebrow{font-size:9px;letter-spacing:2.6px;color:#d7ae75;font-weight:800;gap:10px}
+.eyebrow:before{width:20px;background:#c99a5b}
+h1{font-size:clamp(38px,4.7vw,62px);line-height:1.04;letter-spacing:-2.7px;font-weight:760;margin:16px 0 17px}
+h2{font-size:24px;letter-spacing:-.8px;font-weight:720;margin-bottom:7px}
+h3{font-size:15px;letter-spacing:-.2px;font-weight:700}
+.lead{max-width:610px;color:#a8b2bf;font-size:15px;line-height:1.75}
+.hero{
+  min-height:340px;padding:48px 45px;border:1px solid #39404a;border-radius:18px;
+  background:
+    radial-gradient(ellipse at 87% 45%,#d7a85f20 0,transparent 28%),
+    linear-gradient(112deg,#19222e 0%,#141b25 56%,#171c24 100%);
+  box-shadow:0 26px 65px #0004;isolation:isolate
+}
+.hero:before{
+  content:"";position:absolute;z-index:-1;right:9%;top:50%;width:260px;height:260px;
+  transform:translateY(-50%) rotate(-18deg);border:1px solid #d5ab702c;border-radius:50%;
+  box-shadow:0 0 0 27px #d5ab7008,0 0 0 55px #d5ab7006,0 0 75px #d5ab7010;
+}
+.hero:after{right:4%;bottom:-60px;font-size:clamp(150px,22vw,270px);letter-spacing:-19px;color:#e7c79708}
+.hero-inner{max-width:690px}
+.hero h1{font-size:clamp(43px,5vw,66px);letter-spacing:-3.2px;margin:17px 0}
+.hero h1 span{color:#e4bd83!important}
+.hero .eyebrow{color:#dfba85}
+.hero .lead{max-width:575px;color:#adb8c6}
+.hero-actions{gap:10px;margin-top:27px}
+.btn{border:1px solid #3b4655;background:#202a37;color:#e8ebef;border-radius:8px;padding:11px 16px;font-size:12px;font-weight:700;letter-spacing:.01em;transition:all .2s}
+.btn.primary{background:#d6aa6c;border-color:#d6aa6c;color:#17130d;box-shadow:0 7px 20px #d6aa6c20}
+.btn.primary:hover{background:#e5bd83;border-color:#e5bd83;filter:none}
+.btn.ghost{background:#ffffff08;border-color:#ffffff20;color:#e8edf2}
+.btn:hover{transform:translateY(-2px);border-color:#b68d5a;filter:none}
+.quick-search-hint{margin-top:24px;color:#929eac;font-size:10px;line-height:1.6}
+.quick-search-hint b{color:#e2c18f!important;font-weight:700}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:13px 0 34px}
+.stat{position:relative;overflow:hidden;background:linear-gradient(145deg,#151c26,#111720);border:1px solid #283342;border-radius:11px;padding:16px 18px}
+.stat:after{content:"";position:absolute;right:-20px;top:-33px;width:82px;height:82px;border:1px solid #d7a85f13;border-radius:50%;box-shadow:0 0 0 11px #d7a85f05}
+.stat strong{font-size:25px;line-height:1.15;letter-spacing:-1.2px;color:#f1d3a5;font-weight:760}
+.stat span{font-size:10px;color:#8e9aaa;letter-spacing:.02em}
+.notice{border:1px solid #725b3b66;background:linear-gradient(100deg,#332a1d99,#1b1b1a99);border-radius:10px;padding:14px 17px;color:#c4b79f;font-size:12px;line-height:1.65;margin:18px 0 30px}
+.notice b{color:#e9c78e;font-size:12px}
+.notice .nicon{color:#d8b274;font-size:16px}
+.section-head{margin:35px 0 16px;align-items:center}
+.section-head p{font-size:11px;color:#8995a4;margin-top:4px}
+.grid{gap:12px}
+.card{
+  background:linear-gradient(145deg,#151d28,#111720);border:1px solid #2a3543;
+  border-radius:12px;padding:18px;transition:transform .2s,border-color .2s,box-shadow .2s;
+}
+.card.clickable:hover{transform:translateY(-3px);border-color:#88704f;box-shadow:0 18px 34px #0004}
+.card-top{margin-bottom:15px}
+.card-icon{width:39px;height:39px;border-radius:10px;background:#202a36;border:1px solid #344152;color:#e5c28e;font-size:17px}
+.tag{font-size:9px;letter-spacing:1px;background:#3a3023;color:#e7c18b;border:1px solid #ad895238}
+.tag.blue{background:#202b39;color:#a9c1df;border-color:#7691b62e}
+.tag.gold{background:#392e20;color:#e6c18c;border-color:#d7a85f35}
+.tag.purple{background:#2b2634;color:#c9b3dc;border-color:#b19acb35}
+.card p{font-size:12px;line-height:1.7;color:#9aa6b4;margin-top:8px}
+.card-foot{border-top:1px solid #283342;margin-top:16px;padding-top:12px;color:#8491a0;font-size:10px}
+.arrow{color:#d8b274}
+.page-head{margin:4px 0 26px;align-items:center}
+.page-head h1{font-size:clamp(36px,4vw,52px);margin:13px 0 8px}
+.page-head p{font-size:12px;color:#9ba7b6;line-height:1.65}
+.source-link{color:#e5c18d;border:1px solid #6b573c80;background:#282319;border-radius:8px;padding:9px 12px;font-size:10px;transition:.2s}
+.source-link:hover{background:#3a3022;border-color:#b78c55}
+.filter-row{gap:7px;margin-bottom:18px}
+.chip{background:#131a24;border:1px solid #303b49;color:#98a5b4;border-radius:7px;padding:8px 12px;font-size:10px;transition:.18s}
+.chip.active,.chip:hover{background:#332a1e;border-color:#866c49;color:#e7c18e}
+.list{gap:8px}
+.list-row{background:linear-gradient(100deg,#151d28,#111720);border:1px solid #293442;border-radius:10px;padding:12px 14px;transition:.18s}
+.list-row:hover{border-color:#806744;background:#19212c}
+.list-row .list-icon{width:36px;height:36px;border-radius:9px;background:#202a36;color:#d9b77f;font-size:16px}
+.list-row .list-copy b{font-size:12px;font-weight:680;color:#e6eaf0}
+.list-row p{font-size:10px;color:#929eac;line-height:1.5}
+.list-row .list-meta{font-size:9px;color:#788595}
+.detail{background:linear-gradient(145deg,#161f2b,#111720);border:1px solid #354354;border-radius:14px;padding:26px;box-shadow:0 15px 40px #0002}
+.detail h1{font-size:clamp(30px,4vw,44px);letter-spacing:-1.8px}
+.detail p,.detail ul{color:#aab5c2;font-size:13px;line-height:1.8}
+.detail h3{margin-top:25px;color:#e6c28e}
+.empty{padding:32px;text-align:center;color:#8f9baa;border:1px dashed #3b4654;border-radius:10px;background:#11172055;font-size:12px}
+.footer{border-top:1px solid #283341;color:#778495;font-size:10px;padding-top:18px;margin-top:42px}
+.small-note{color:#7f8c9d;font-size:10px;line-height:1.6}
+.mobile-nav{background:#0b1018f5;border-top:1px solid #2a3542;backdrop-filter:blur(22px)}
+.mobile-nav button{color:#8390a0;font-size:9px}
+.mobile-nav button.active{color:#e0b77d}
+.mobile-menu{border:1px solid #303b49;background:#121923;color:#dce4ec;border-radius:8px}
+:focus-visible{outline:2px solid #d7a85f!important;outline-offset:3px}
+@media(max-width:1050px){
+ .shell{grid-template-columns:232px minmax(0,1fr)}.sidebar{padding:22px 14px}.content{padding:28px 24px 60px}.topbar{padding:0 24px}
+ .hero{padding:38px 34px}.hero:before{right:3%;width:210px;height:210px}
+}
+@media(max-width:720px){
+ body{font-size:13px}.shell{display:block}.topbar{height:auto;min-height:66px;padding:11px 13px;gap:8px}
+ .mobile-menu{display:block;padding:8px 10px}.top-actions{gap:7px}.search-wrap{max-width:none;width:min(51vw,230px)}
+ .search-wrap input{padding:10px 9px 10px 32px;font-size:11px}.search-icon{left:10px;top:8px}
+ .server-select{max-width:115px;padding:9px 6px;font-size:10px}.content{padding:17px 13px 94px}
+ .hero{min-height:0;padding:27px 21px;border-radius:14px}.hero:before{right:-70px;top:60%;width:180px;height:180px;opacity:.7}.hero:after{font-size:130px;right:-6px;bottom:-24px;letter-spacing:-10px}
+ .hero h1{font-size:42px;letter-spacing:-2.5px;margin:15px 0}.hero .lead{font-size:13px;line-height:1.7;max-width:95%}
+ .hero-actions{margin-top:20px;gap:8px}.btn{padding:10px 12px;font-size:10px}
+ .quick-search-hint{font-size:9px;margin-top:18px;max-width:95%}
+ .stats{gap:7px;margin:10px 0 24px}.stat{padding:12px 13px;border-radius:9px}.stat strong{font-size:22px}.stat span{font-size:9px}
+ .notice{font-size:10px;padding:12px 13px;margin:16px 0 25px}.notice b{font-size:10px}
+ .section-head{margin:27px 0 13px}.section-head h2{font-size:20px}.section-head p{font-size:10px}
+ .grid{grid-template-columns:1fr;gap:9px}.card{padding:15px;border-radius:10px}.card p{font-size:11px}.card-foot{font-size:9px}
+ .page-head{display:block;margin:4px 0 19px}.page-head h1{font-size:38px}.page-head p{font-size:11px}.page-head .source-link{display:inline-flex;margin-top:12px}
+ .filter-row{gap:6px}.chip{padding:7px 9px;font-size:9px}.list-row{gap:10px;padding:10px;border-radius:9px}.list-row .list-icon{width:32px;height:32px}.list-row .list-copy b{font-size:11px}.list-row p{font-size:9px}
+ .detail{padding:17px;border-radius:11px}.detail h1{font-size:29px}.detail p,.detail ul{font-size:11px}
+ .mobile-nav{padding:7px 4px calc(7px + env(safe-area-inset-bottom))}.mobile-nav button{font-size:9px}
+ .footer{font-size:9px;line-height:1.6;margin-top:28px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(max-width:720px){
+ .sidebar.mobile-open{display:flex;position:fixed;inset:0 auto 0 0;width:min(86vw,290px);height:100dvh;overflow-y:auto;z-index:31;box-shadow:var(--shadow)}
+ body.menu-open:after{content:"";position:fixed;inset:0;background:#0009;z-index:30;backdrop-filter:blur(2px)}
+}
+
+
+
+/* ── Emerald theme: unified green visual system ── */
+:root{
+ --bg:#07130f;--panel:#0d1d16;--panel2:#12271c;--line:#244334;
+ --text:#edf8f0;--muted:#9bb6a4;--cyan:#62d98b;--blue:#8ad6a4;
+ --purple:#a4d8b2;--gold:#b7e5a2;--red:#f08b8b;--shadow:0 24px 70px #0009;
+}
+body{background:radial-gradient(ellipse at 82% 0%,#174b3038 0,transparent 36%),radial-gradient(ellipse at 8% 42%,#1d6b3b20 0,transparent 32%),#07130f;color:var(--text)}
+::selection{background:#45c97866;color:#fff}
+.brand-mark{color:#06150c!important;background:linear-gradient(145deg,#a4f0b8,#27a95c)!important;box-shadow:0 8px 26px #35c87835!important}
+.brand-mark:after{border-color:#eaffef99!important}
+.nav button:hover{background:#1b3a29!important;border-color:#315c40!important;color:#f2fff5!important}
+.nav button.active{background:linear-gradient(90deg,#35c87824,#35c87808)!important;border-color:#35c87835!important;color:#b9f4c9!important}
+.nav button.active:before{background:#52d987!important}
+.nav button.active .ico,.nav .ico{color:#7acb96!important}
+.sidebar{background:#091810f5!important;border-color:#1d3828!important}
+.side-note{background:linear-gradient(145deg,#12271b,#0d1b14)!important;border-color:#244334!important}
+.topbar{background:#091810e8!important;border-color:#1e3a29!important}
+.search-wrap input,.server-select{background:#102319!important;border-color:#2b4c37!important;color:#effaf2!important}
+.search-wrap input:focus{border-color:#58d889!important;box-shadow:0 0 0 3px #58d88920!important}
+.hero{border-color:#2d6844!important;background:linear-gradient(115deg,#153b27 0%,#10291c 60%,#173a27 100%)!important}
+.hero h1 span{color:#7ce6a0!important}
+.btn{background:#173523!important;border-color:#356447!important;color:#eaf9ef!important}
+.btn.primary{background:linear-gradient(135deg,#62dc8d,#2eae62)!important;border-color:#62dc8d!important;color:#062010!important}
+.card{background:linear-gradient(145deg,#12271b,#0e1e15)!important;border-color:#244334!important}
+.card.clickable:hover{border-color:#55b978!important;box-shadow:0 14px 30px #0005!important}
+.card-icon,.list-row .list-icon{background:#1b3a28!important}
+.tag{background:#163b28!important;color:#91e9ad!important}
+.tag.blue{background:#183c2b!important;color:#a6e8bb!important}
+.tag.gold{background:#344125!important;color:#d0eaa4!important}
+.tag.purple{background:#253d31!important;color:#c0e8cb!important}
+.stat,.list-row{background:#102219!important;border-color:#244334!important}
+.list-row:hover{border-color:#55b978!important;background:#153021!important}
+.card-foot{border-color:#294b36!important;color:#a4c0ad!important}
+.arrow,.eyebrow,.source-link{color:#78e39a!important}
+.eyebrow:before{background:#62d98b!important}
+.chip{background:#102319!important;border-color:#2b4c37!important;color:#b6cbbb!important}
+.chip.active,.chip:hover{background:#19432c!important;border-color:#398956!important;color:#9cf0b5!important}
+.detail{background:linear-gradient(145deg,#142c1e,#0e1e15)!important;border-color:#326044!important}
+.source-link{border-color:#326b46!important;background:#143522!important}
+.notice{border-color:#46613b!important;background:#1a2c1d!important;color:#c7d9c4!important}
+.notice b{color:#b6ed9c!important}
+.mobile-nav{background:#091810f5!important;border-color:#244334!important}
+.mobile-nav button.active{color:#83e8a2!important}
+.mobile-menu{background:#102319!important;border-color:#2b4c37!important;color:#e8f7ed!important}
+.empty{border-color:#365642!important}
+:focus-visible{outline:2px solid #6be397!important}
+@media(max-width:720px){.sidebar.mobile-open{background:#091810!important}}
+
+
+/* Readability pass: slightly larger type, clearer spacing and touch targets */
+body{font-size:16px;line-height:1.68}
+.lead{font-size:17px;line-height:1.75}
+.card p{font-size:13.5px;line-height:1.75}
+.list-row .list-copy b{font-size:14px}
+.list-row p{font-size:12.5px;line-height:1.65}
+.small-note,.quick-search-hint{font-size:12px;line-height:1.65}
+.page-head p,.section-head p{font-size:13px;line-height:1.7}
+.chip{font-size:12px;padding:9px 13px}
+.btn{font-size:13px;padding:12px 17px}
+.detail p,.detail ul{font-size:14px;line-height:1.85}
+.detail li{margin:9px 0}
+.tag{font-size:10px}
+.source-link{font-size:12px}
+@media(max-width:720px){
+ body{font-size:15px;line-height:1.65}
+ .lead{font-size:15px}
+ .card p{font-size:13px}
+ .list-row .list-copy b{font-size:13px}
+ .list-row p{font-size:12px}
+ .page-head p,.section-head p{font-size:12px}
+ .detail p,.detail ul{font-size:13px}
+ .small-note,.quick-search-hint{font-size:11px}
+ .chip{font-size:11px;padding:8px 10px}
+ .btn{font-size:12px}
+ .mobile-nav button{font-size:10px}
+}
+
+
+/* readability and mobile touch targets */
+body{font-size:16px;line-height:1.62}
+.lead{font-size:17px;line-height:1.65}
+.card p,.list-row p,.page-head p,.section-head p{font-size:14px;line-height:1.6}
+.list-row .list-meta,.small-note,.quick-search-hint{font-size:12px;line-height:1.55}
+.chip{font-size:13px;min-height:38px;padding:9px 14px}
+.btn{font-size:14px;min-height:42px}
+.detail p,.detail li{font-size:15px;line-height:1.7}
+.detail h3{font-size:18px}
+.stat span{font-size:13px;line-height:1.45}
+@media(max-width:720px){body{font-size:15px}.content{padding:22px 16px 88px}.hero{padding:24px}.card{padding:16px}.list-row{padding:13px;gap:11px}.list-row .list-meta{display:none}.detail{padding:18px}.detail h1{font-size:29px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">R</div><div><div class="brand-name">RMRP WIKI</div><div class="brand-sub">COMMUNITY DATABASE</div></div></div>
+  <div class="nav-label">Навигация</div>
+  <nav class="nav" id="sideNav">
+    <button class="active" data-view="home"><span class="ico">⌂</span>Главная</button>
+    <button data-view="laws"><span class="ico">⚖</span>Законодательство</button>
+    <button data-view="gov"><span class="ico">▣</span>Госфракции</button>
+    <button data-view="crime"><span class="ico">◇</span>Криминальные фракции</button>
+    <button data-view="guides"><span class="ico">▤</span>RP-справочник</button>
+    <button data-view="sources"><span class="ico">↗</span>Источники и обновления</button>
+  </nav>
+  <div class="side-bottom"><div class="nav-label">О проекте</div><div class="side-note"><b>Неофициальная база знаний</b>Фанатский справочник для игроков. Не является сайтом администрации RMRP.</div></div>
+</aside>
+<main class="main">
+  <header class="topbar">
+    <button class="mobile-menu" id="menuToggle" aria-label="Открыть меню" aria-controls="sideNav" aria-expanded="false">☰</button>
+    <div class="crumb">RMRP WIKI <span style="color:#53647e">/</span> <strong id="crumbText">Главная</strong></div>
+    <div class="top-actions">
+      <div class="search-wrap"><span class="search-icon">⌕</span><input id="globalSearch" type="search" placeholder="Поиск по базе..." autocomplete="off" /></div>
+      <select class="server-select" id="serverSelect" aria-label="Выбор сервера">
+        <option>Кутузовский</option><option>Рублёвка</option><option>Арбат</option><option>Патрики</option><option>Тверской</option><option>Лубянка</option><option>Таганский</option>
+      </select>
+    </div>
+  </header>
+  <div class="content">
+    <section class="view active" id="view-home">
+      <div class="hero"><div class="hero-inner"><div class="eyebrow">Community knowledge base</div><h1>Твой навигатор<br>по <span style="color:var(--cyan)">RMRP</span></h1><p class="lead">Законы, уставы, правила фракций и полезные RP-подсказки — в одном удобном справочнике.</p><div class="hero-actions"><button class="btn primary" data-go="laws">Открыть законодательство&nbsp; →</button><button class="btn ghost" data-go="gov">Выбрать фракцию</button></div><div class="quick-search-hint">Сейчас выбран сервер: <b id="heroServer" style="color:#dcecff">Кутузовский</b>. Выбор сервера сохраняется в браузере. Если отдельная редакция сервера не подтверждена, карточка помечается как общий справочный пересказ.</div></div></div>
+      <div class="stats"><div class="stat"><strong>7</strong><span>серверов в списке</span></div><div class="stat"><strong>30+</strong><span>кодексов и нормативных актов в каталоге</span></div><div class="stat"><strong>223</strong><span>позиции в указателях УК и КоАП: 114 + 109</span></div><div class="stat"><strong>24/7</strong><span>доступ к справочнику</span></div></div>
+      <div class="notice"><span class="nicon">ⓘ</span><div><b>Важно: проверяй редакцию правил.</b><br>Нормы и уставы могут меняться и отличаться между серверами. В этой вики — внутренние карточки, авторские расшифровки и практические памятки. Не считай краткий пересказ заменой актуальной редакции и не применяй санкцию без проверки её условий.</div></div>
+      <div class="section-head"><div><h2>Быстрый доступ</h2><p>Самые нужные разделы для повседневной игры</p></div></div>
+      <div class="grid">
+        <article class="card clickable" role="button" tabindex="0" data-go="laws"><div class="card-top"><div class="card-icon">⚖️</div><span class="tag">Закон</span></div><h3>Кодексы и законы</h3><p>УК, КоАП, процессуальные нормы, трудовые и иные акты проекта.</p><div class="card-foot"><span>Перейти к документам</span><span class="arrow">↗</span></div></article>
+        <article class="card clickable" role="button" tabindex="0" data-go="gov"><div class="card-top"><div class="card-icon">🏛️</div><span class="tag blue">Государство</span></div><h3>Государственные фракции</h3><p>Полиция, ГИБДД, ФСБ, СК, прокуратура, армия, медицина и другие.</p><div class="card-foot"><span>Смотреть организации</span><span class="arrow">↗</span></div></article>
+        <article class="card clickable" role="button" tabindex="0" data-go="crime"><div class="card-top"><div class="card-icon">◇</div><span class="tag gold">Криминал</span></div><h3>Криминальные организации</h3><p>Общие правила крайм-структур, территории, союзы и игровые события.</p><div class="card-foot"><span>Открыть раздел</span><span class="arrow">↗</span></div></article>
+        <article class="card clickable" role="button" tabindex="0" data-go="guides"><div class="card-top"><div class="card-icon">📘</div><span class="tag purple">Помощь</span></div><h3>RP-справочник</h3><p>Базовые термины, поведение в RP-ситуациях и памятки новичку.</p><div class="card-foot"><span>Читать справочник</span><span class="arrow">↗</span></div></article>
+        <article class="card clickable" role="button" tabindex="0" data-go="sources"><div class="card-top"><div class="card-icon">🔎</div><span class="tag">Проверка</span></div><h3>Источники и обновления</h3><p>Сведения о происхождении материалов, датах проверки и оговорках по версиям.</p><div class="card-foot"><span>Перейти к источникам</span><span class="arrow">↗</span></div></article>
+        <article class="card clickable" role="button" tabindex="0" data-search="УВД ГИБДД ФСБ"><div class="card-top"><div class="card-icon">⌕</div><span class="tag blue">Поиск</span></div><h3>Найти нужную статью или правило</h3><p>Поиск по статьям УК и КоАП, законам, правилам, организациям и гайдам.</p><div class="card-foot"><span>Начать поиск</span><span class="arrow">↗</span></div></article>
+      </div>
+    </section>
+
+    <section class="view" id="view-laws">
+      <div class="page-head"><div><div class="eyebrow">Библиотека документов</div><h1>Законодательство</h1><p>Внутренний каталог кодексов и актов RMRP с понятными пояснениями. Пересказы написаны своими словами; точные санкции сверяются по актуальной редакции выбранного сервера.</p></div><span class="source-link">Каталог документов в базе</span></div>
+      <div class="filter-row" id="lawFilters"><button class="chip active" data-filter="all">Все документы</button><button class="chip" data-filter="codes">Кодексы</button><button class="chip" data-filter="acts">Законы и акты</button><button class="chip" data-filter="process">Процессуальные</button></div>
+      <div class="list" id="lawList"></div>
+<div class="section-head" style="margin-top:30px"><div><h2>Разбор статей УК RMRP простыми словами</h2><p>Объяснение смысла статьи, типовая RP-ситуация и что проверить перед применением нормы.</p></div></div>
+<div class="notice"><span class="nicon">ⓘ</span><div><b>Важно.</b><br>Это авторские справочные объяснения, а не дословная копия кодекса. Санкции, исключения и процессуальные условия сверяй с последней редакцией RMRP на своём сервере; если точное значение не подтверждено, оно не указывается.</div></div>
+<div class="filter-row" id="ukArticleFilters">
+<button class="chip active" data-ukfilter="all">Все разборы</button><button class="chip" data-ukfilter="basics">Основы закона</button><button class="chip" data-ukfilter="punishment">Наказание</button><button class="chip" data-ukfilter="person">Личность</button><button class="chip" data-ukfilter="property">Собственность</button><button class="chip" data-ukfilter="public">Общественная безопасность</button><button class="chip" data-ukfilter="state">Государство</button><button class="chip" data-ukfilter="justice">Правосудие</button><button class="chip" data-ukfilter="traffic">Транспорт</button>
+</div><div class="grid" id="ukArticleGrid"></div>
+<div class="section-head" style="margin-top:32px"><div><h2>Разбор КоАП RMRP простыми словами</h2><p>Административные нормы, дорожные ситуации, общественный порядок и обязанности организаций.</p></div></div>
+<div class="notice"><span class="nicon">ⓘ</span><div><b>Как читать этот указатель.</b><br>Название и краткий смысл помогают найти нужную тему. Конкретный размер штрафа, срок, условия и исключения здесь не фиксируются, если их нельзя надёжно подтвердить по выбранной редакции сервера.</div></div>
+<div class="filter-row" id="koapArticleFilters"><button class="chip active" data-koapfilter="all">Все статьи</button><button class="chip" data-koapfilter="general">Общие положения</button><button class="chip" data-koapfilter="public">Общественный порядок</button><button class="chip" data-koapfilter="traffic">Дорожные нормы</button><button class="chip" data-koapfilter="service">Госслужба и документы</button></div>
+<div class="grid" id="koapArticleGrid"></div>
+
+      <div class="notice"><span class="nicon">ⓘ</span><div><b>Это навигация, а не юридическая консультация.</b><br>Внутриигровые кодексы могут содержать специальные игровые формулировки и отличаться от законодательства реальной Российской Федерации. Ориентируйся на материалы RMRP.</div></div>
+    </section>
+
+    <section class="view" id="view-gov">
+      <div class="page-head"><div><div class="eyebrow">Государственный сектор</div><h1>Госфракции</h1><p>Кратко о направлениях работы. Конкретные полномочия определяются законом и уставом организации.</p></div></div>
+      <div class="filter-row" id="govFilters"><button class="chip active" data-filter="all">Все</button><button class="chip" data-filter="law">Правопорядок</button><button class="chip" data-filter="justice">Юстиция</button><button class="chip" data-filter="service">Службы</button></div>
+      <div class="grid" id="govGrid"></div>
+      <div class="section-head"><div><h2>Правила государственных организаций</h2><p>Внутренние карточки по общим требованиям, должностным обязанностям и профильным регламентам.</p></div></div>
+      <div class="list" id="govRuleList"></div>
+      <p class="small-note" style="margin-top:14px">Состав организаций и подразделений может отличаться по серверу. Проверяй локальные уставы и текущие объявления руководства.</p>
+    </section>
+
+    <section class="view" id="view-crime">
+      <div class="page-head"><div><div class="eyebrow">Криминальный сектор</div><h1>Криминальные фракции</h1><p>Раздел для ознакомления с типами организаций и общими правилами сообщества.</p></div><span class="source-link">Правила организаций внутри справочника</span></div>
+      <div class="grid" id="crimeGrid"></div>
+      <div class="section-head"><div><h2>Общие темы правил</h2><p>Краткие справки открываются внутри сайта. Внутри карточек — ограничения, область применения и оговорки; без тактических инструкций.</p></div></div>
+      <div class="list" id="crimeRules"></div>
+    </section>
+
+    <section class="view" id="view-guides">
+      <div class="page-head"><div><div class="eyebrow">Практические материалы</div><h1>RP-справочник</h1><p>Короткие памятки для комфортной и последовательной игры.</p></div></div>
+      <div class="grid" id="guideGrid"></div>
+      <div class="section-head"><div><h2>Общие правила проекта</h2><p>Короткие внутренние разборы основных разделов правил RMRP.</p></div></div>
+      <div class="grid" id="projectRuleGrid"></div>
+    </section>
+
+    <section class="view" id="view-sources">
+      <div class="page-head"><div><div class="eyebrow">Проверка информации</div><h1>Источники и обновления</h1><p>Какие разделы форума RMRP использованы для внутреннего справочника. Материалы встроены в карточки; для чтения вики переходить по внешним ссылкам не нужно.</p></div></div>
+      <div class="notice"><span class="nicon">✓</span><div><b>Структура источников сверена 22 декабря 2026 года.</b><br>В форуме RMRP отображаются обновления отдельных кодексов от 22.11.2026 и 03.12.2026, а также обновления некоторых федеральных актов в 2026 году. Сверяй дату последней редакции перед использованием нормы.</div></div>
+      <div class="list" id="sourceList"></div>
+      <div class="footer"><span>RMRP WIKI • Независимый фанатский проект</span><span>Не аффилирован с RMRP и не заменяет форум проекта.</span></div>
+    </section>
+
+    <section class="view" id="view-search"><div class="page-head"><div><div class="eyebrow">Поиск по базе</div><h1>Результаты поиска</h1><p>Совпадения в законах, фракциях и справочных материалах.</p></div></div><div class="list" id="searchResults"></div></section>
+    <section class="view" id="view-detail"><div id="detailContent"></div></section>
+    <div class="footer"><span>© 2026 RMRP WIKI • Community project</span><span>Сайт не является официальным ресурсом RMRP.</span></div>
+  </div>
+</main>
+</div>
+<nav class="mobile-nav" id="mobileNav"><button class="active" data-view="home"><span>⌂</span>Главная</button><button data-view="laws"><span>⚖</span>Законы</button><button data-view="gov"><span>🏛️</span>Госфракции</button><button data-view="crime"><span>◇</span>Крайм</button><button data-view="guides"><span>📘</span>Гайды</button></nav>
+<script>
+const docs=[
+{id:'constitution',title:'Конституция Российской Федерации',type:'acts',icon:'📜',desc:'Основы государственного устройства, права и свободы, система органов власти в игровом законодательстве.',updated:'13.05.2026',url:'https://forum.rmrp.ru/threads/konstitucija-rossijskoj-federacii.58232/',category:'Основы права',points:['Используется как базовый документ для понимания устройства государства и прав персонажей.','При споре смотри действующую редакцию на форуме и связанные федеральные законы.']},
+{id:'uk',title:'Уголовный кодекс (УК РФ)',type:'codes',icon:'⚖️',desc:'Составы преступлений, квалификация деяний и предусмотренная проектом ответственность.',updated:'03.12.2026',url:'https://forum.rmrp.ru/threads/ugolovnyj-kodeks-rossijskoj-federacii.58209/',category:'Уголовное право',points:['Нужен для ориентирования в уголовных статьях и квалификации RP-ситуаций.','Сверяй формулировку статьи, её условия и санкцию в действующей теме.']},
+{id:'koap',title:'Кодекс об административных правонарушениях (КоАП)',type:'codes',icon:'🚦',desc:'Административные правонарушения, меры ответственности и правила дорожного движения.',updated:'03.12.2026',url:'https://forum.rmrp.ru/threads/kodeks-ob-administrativnyx-pravonarushenijax-rossijskoj-federacii.58229/',category:'Административное право',points:['Содержит главы о правах граждан, общественном порядке, дорожном движении и этике госслужащих.','Пример: в опубликованной редакции есть отдельная статья 8.12 о ношении масок в общественном месте, скрывающих лицо. Всегда проверяй исключения и редакцию.']},
+{id:'pk',title:'Процессуальный кодекс (ПК РФ)',type:'process',icon:'🧾',desc:'Процессуальные правила и общие процедуры, применяемые в рамках игрового правопорядка.',updated:'22.11.2026',url:'https://forum.rmrp.ru/threads/processualnyj-kodeks-rossijskoj-federacii.58424/',category:'Процедуры',points:['Используй документ вместе с УК и КоАП, а не отдельно от них.','Перед игровым действием сверяй применимость нормы, основания и актуальную редакцию.']},
+{id:'upk',title:'Уголовно-процессуальный кодекс (УПК РФ)',type:'process',icon:'📂',desc:'Нормы уголовного судопроизводства и процессуальный порядок по уголовным делам.',updated:'03.12.2026',url:'https://forum.rmrp.ru/threads/ugolovno-processualnyj-kodeks-rossijskoj-federacii.90218/',category:'Процедуры',points:['Полезен сотрудникам следственных и правоохранительных организаций, адвокатам и судьям.','Для конкретной ситуации открой полный текст и проверь нужную главу.']},
+{id:'tk',title:'Трудовой кодекс (ТК РФ)',type:'codes',icon:'👔',desc:'Трудовые отношения, служебные обязанности и общие правила работы в организациях.',updated:'03.12.2026',url:'https://forum.rmrp.ru/threads/trudovoj-kodeks-rossijskoj-federacii.25050/',category:'Трудовое право',points:['Используется для вопросов трудовых отношений и службы.','Уточняй специальные положения, которые относятся к конкретной фракции.']},
+{id:'budget',title:'Бюджетный кодекс (БК РФ)',type:'acts',icon:'💼',desc:'Нормы игрового бюджетного процесса и управления бюджетными средствами.',updated:'24.08.2026',url:'https://forum.rmrp.ru/threads/bjudzhetnyj-kodeks-rossijskoj-federacii.231508/',category:'Финансы',points:['Актуален для Правительства и связанных с бюджетом государственных процессов.','Проверяй решения и специальные ограничения на форуме.']},
+{id:'election',title:'Избирательный кодекс',type:'acts',icon:'🗳️',desc:'Правила и процедуры, связанные с выборами и избирательным процессом.',updated:'10.10.2026',url:'https://forum.rmrp.ru/threads/izbiratelnyj-kodeks-rossijskoj-federacii.73525/',category:'Государственное устройство',points:['Нужен для RP-ситуаций, связанных с выборами и агитацией.','Дополнительно проверь правила предвыборной агитации и выборов.']},
+{id:'gov-law',title:'ФКЗ «О Правительстве» №2-ФКЗ',type:'acts',icon:'🏛️',desc:'Правовой статус и базовые положения о работе Правительства.',updated:'17.07.2026',url:'https://forum.rmrp.ru/threads/federalnyj-konstitucionnyj-zakon-o-pravitelstve-no2-fkz.25060/',category:'Федеральные акты',points:['Документ относится к системе исполнительной власти проекта.','Для полномочий конкретного министерства проверяй также внутренние акты и устав.']},
+{id:'court-law',title:'ФКЗ «О судебной системе» №64-ФКЗ',type:'acts',icon:'⚖️',desc:'Нормативная основа судебной системы проекта.',updated:'24.11.2026',url:'https://forum.rmrp.ru/threads/federalnyj-konstitucionnyj-zakon-o-sudebnoj-sisteme-no-64-fkz.36288/',category:'Федеральные акты',points:['Полезен для судебной власти, прокуратуры и участников судебных RP-процессов.','Конкретные процессуальные вопросы сверяй с соответствующими кодексами.']},
+{id:"special-regimes",title:"ФКЗ «Об особых правовых режимах» № 28-ФКЗ",type:"acts",icon:'📘',desc:"Нормативная основа специальных игровых правовых режимов.",updated:"21.05.2023",category:"Государственное устройство",points:['Краткая справка составлена по названию и назначению документа.','Подробные пункты и санкции не добавлены без проверки полного текста действующей редакции.']},
+{id:"state-property",title:"ФЗ «О государственной собственности, закрытых и охраняемых территориях» № 86-ФЗ",type:"acts",icon:'📘',desc:"Общие положения о государственной собственности и охраняемых территориях в игровом мире.",updated:"15.10.2026",category:"Федеральные акты",points:['Краткая справка составлена по названию и назначению документа.','Подробные пункты и санкции не добавлены без проверки полного текста действующей редакции.']},
+{id:"documents",title:"ФЗ «О документообороте» № 42-ФЗ",type:"acts",icon:'📘',desc:"Правила оформления и обращения служебных документов в рамках проекта.",updated:"11.10.2026",category:"Федеральные акты",points:['Краткая справка составлена по названию и назначению документа.','Подробные пункты и санкции не добавлены без проверки полного текста действующей редакции.']},
+{id:"airspace",title:"ФЗ «О воздушном пространстве» № 95-ФЗ",type:"acts",icon:'📘',desc:"Общие нормы игрового регулирования воздушного пространства.",updated:"24.08.2026",category:"Федеральные акты",points:['Краткая справка составлена по названию и назначению документа.','Подробные пункты и санкции не добавлены без проверки полного текста действующей редакции.']},
+{id:"police",title:"ФЗ «О полиции» № 74-ФЗ",type:"acts",icon:'📘',desc:"Общие правовые рамки работы полиции в игровом законодательстве.",updated:"24.08.2026",category:"Федеральные акты",points:['Краткая справка составлена по названию и назначению документа.','Подробные пункты и санкции не добавлены без проверки полного текста действующей редакции.']},
+{id:"prosecutor",title:"ФЗ «О прокуратуре» № 14-ФЗ",type:"acts",icon:'📘',desc:"Общие положения о прокуратуре и её роли в игровой системе права.",updated:"24.08.2026",category:"Федеральные акты",points:['Краткая справка составлена по названию и назначению документа.','Подробные пункты и санкции не добавлены без проверки полного текста действующей редакции.']},
+{id:"fso",title:"ФЗ «О Федеральной службе охраны» № 22-ФЗ",type:"acts",icon:'📘',desc:"Общие положения о профильной государственной службе.",updated:"24.08.2026",category:"Федеральные акты",points:['Краткая справка составлена по названию и назначению документа.','Подробные пункты и санкции не добавлены без проверки полного текста действующей редакции.']},
+{id:"traffic",title:"ФЗ «Правила дорожного движения» № 90-ФЗ",type:"acts",icon:'📘',desc:"Общие правила дорожного движения в игровом мире.",updated:"17.07.2026",category:"Транспорт",points:['Краткая справка составлена по названию и назначению документа.','Подробные пункты и санкции не добавлены без проверки полного текста действующей редакции.']},
+{id:"secrecy",title:"ФЗ «О государственной тайне» № 10-ФЗ",type:"acts",icon:'📘',desc:"Общие положения о режиме служебной и государственной информации.",updated:"12.06.2026",category:"Федеральные акты",points:['Краткая справка составлена по названию и назначению документа.','Подробные пункты и санкции не добавлены без проверки полного текста действующей редакции.']},
+{id:"media",title:"ФЗ «О средствах массовой информации»",type:"acts",icon:'📘',desc:"Общие правила деятельности средств массовой информации в проекте.",updated:"13.05.2026",category:"Федеральные акты",points:['Краткая справка составлена по названию и назначению документа.','Подробные пункты и санкции не добавлены без проверки полного текста действующей редакции.']},
+{id:"commerce",title:"ФЗ «О коммерческой деятельности» № 12-ФЗ",type:"acts",icon:'📘',desc:"Общие положения о коммерческой деятельности в игровом мире.",updated:"13.05.2026",category:"Федеральные акты",points:['Краткая справка составлена по названию и назначению документа.','Подробные пункты и санкции не добавлены без проверки полного текста действующей редакции.']},
+{id:"road-organization",title:"ФЗ «Об организации дорожного движения» № 99-ФЗ",type:"acts",icon:'📘',desc:"Общие положения об организации дорожного движения.",updated:"13.05.2026",category:"Транспорт",points:['Краткая справка составлена по названию и назначению документа.','Подробные пункты и санкции не добавлены без проверки полного текста действующей редакции.']},
+{id:"defense",title:"ФЗ «Об обороне» № 52-ФЗ",type:"acts",icon:'📘',desc:"Общие положения об обороне и соответствующих государственных процессах.",updated:"13.05.2026",category:"Федеральные акты",points:['Краткая справка составлена по названию и назначению документа.','Подробные пункты и санкции не добавлены без проверки полного текста действующей редакции.']},
+{id:"penitentiary",title:"ФЗ «Об учреждениях и органах исполнения уголовных наказаний» № 66-ФЗ",type:"acts",icon:'📘',desc:"Общие положения о системе исполнения наказаний в игровом законодательстве.",updated:"13.05.2026",category:"Федеральные акты",points:['Краткая справка составлена по названию и назначению документа.','Подробные пункты и санкции не добавлены без проверки полного текста действующей редакции.']},
+{id:"investigative",title:"ФЗ «О Следственном комитете» № 88-ФЗ",type:"acts",icon:'📘',desc:"Общие положения о Следственном комитете и его месте в системе органов.",updated:"13.05.2026",category:"Федеральные акты",points:['Краткая справка составлена по названию и назначению документа.','Подробные пункты и санкции не добавлены без проверки полного текста действующей редакции.']},
+{id:"health",title:"ФЗ «Об охране здоровья» № 29-ФЗ",type:"acts",icon:'📘',desc:"Общие положения о медицинской сфере игрового мира.",updated:"10.11.2026",category:"Федеральные акты",points:['Краткая справка составлена по названию и назначению документа.','Подробные пункты и санкции не добавлены без проверки полного текста действующей редакции.']}
+];
+docs.push(
+{id:'state-service',title:'ФЗ «О государственной службе» № 54-ФЗ',type:'acts',icon:'🏛️',desc:'Общие правила прохождения государственной службы, служебной дисциплины и обязанностей должностных лиц в игровом законодательстве.',updated:'01.05.2026',category:'Государственная служба',points:['Документ относится к общему статусу государственных служащих.','Для конкретной должности дополнительно проверь устав ведомства и профильные правила.','Служебные полномочия нельзя расширять по собственному усмотрению.','Точные процедуры и последствия проверяй по полной редакции и выбранному серверу.']},
+{id:'advocacy',title:'ФЗ «Об адвокатской деятельности и адвокатуре» № 50-ФЗ',type:'acts',icon:'📑',desc:'Правовая основа адвокатуры и участия защитника в игровых судебных и процессуальных ситуациях.',updated:'05.05.2026',category:'Юстиция',points:['Карточка помогает понять роль адвокатуры в системе RP-правосудия.','Полномочия и ограничения защитника сверяй с процессуальными кодексами и правилами судебной власти.','Не подменяй адвокатскую роль полномочиями суда, прокуратуры или следствия.','Порядок допуска к делу и оформления материалов проверяй в действующей редакции.']},
+{id:'fsb-law',title:'ФЗ «О Федеральной службе безопасности» № 78-ФЗ',type:'acts',icon:'🛡️',desc:'Нормативная основа профильной государственной организации и общих рамок её служебной деятельности.',updated:'01.05.2026',category:'Федеральные акты',points:['Закон связан с правовым статусом соответствующей государственной структуры.','Конкретные задачи, ограничения и разграничение компетенции смотри в профильных правилах RMRP.','Общие правила госорганизаций действуют вместе со специальным регламентом.','Карточка не устанавливает отдельные полномочия и не заменяет устав.']},
+{id:'national-guard',title:'ФЗ «О Федеральной службе войск национальной гвардии» № 18-ФЗ',type:'acts',icon:'⭐',desc:'Нормативная основа государственной структуры и общих требований к её службе в игровом мире.',updated:'01.05.2026',category:'Федеральные акты',points:['Документ относится к статусу профильной государственной организации.','Состав задач и ограничения определяются актуальным текстом закона и ведомственным уставом.','Не переноси полномочия одной организации на другую.','Сверяй серверные дополнения и внутренние объявления.']}
+);
+const gov=[
+{name:'УВД / МВД',icon:'🚔',group:'law',desc:'Поддержание общественного порядка, реагирование на обращения и выполнение предусмотренных законом правоохранительных функций.',duties:['Работать в рамках законодательства и устава организации.','Соблюдать RP-логику и должностные полномочия.','При служебных действиях руководствоваться действующими процессуальными нормами.'],docs:['Основные правила государственных организаций','УК РФ','КоАП РФ','Процессуальный кодекс']},
+{name:'УГИБДД',icon:'🚦',group:'law',desc:'Контроль дорожного движения и соблюдения правил эксплуатации транспорта в игровом мире.',duties:['Опираться на дорожные нормы КоАП и действующие правила проекта.','Не прерывать RP-процесс после использования игрового функционала.','Соблюдать общие правила государственных организаций.'],docs:['КоАП РФ','Основные правила государственных организаций']},
+{name:'ФСБ',icon:'🛡️',group:'law',desc:'Федеральная силовая структура; точные задачи и ограничения определяются законами и внутренними документами RMRP.',duties:['Действовать только в рамках полномочий, установленных проектом.','Соблюдать профильные правила и требования к RP-доказательствам.','Учитывать специальные процедуры и ограничения.'],docs:['Основные правила государственных организаций','Правила СК и прокуратуры','УК РФ','УПК РФ']},
+{name:'Росгвардия / ФСВНГ',icon:'⭐',group:'law',desc:'Силовая государственная организация, участвующая в предусмотренных проектом задачах охраны порядка и поддержки.',duties:['Соблюдать регламент организации.','Не превышать должностные полномочия.','Работать совместно с другими структурами по правилам проекта.'],docs:['Основные правила государственных организаций','УК РФ','КоАП РФ']},
+{name:'Следственный комитет',icon:'🔍',group:'justice',desc:'Следственная структура; занимается RP-процессами в пределах компетенции, закреплённой законодательством.',duties:['Руководствоваться профильными правилами СК.','Соблюдать процессуальные требования и порядок оформления материалов.','Учитывать разграничение полномочий с прокуратурой и судом.'],docs:['Правила СК и прокуратуры','УПК РФ','Процессуальный кодекс']},
+{name:'Прокуратура',icon:'🏛️',group:'justice',desc:'Надзорная и правовая структура в рамках игровой системы законодательства.',duties:['Работать в рамках компетенции по законам RMRP.','Проверять процессуальные основания и документы.','Соблюдать ограничения на участие в отдельных игровых событиях.'],docs:['Правила СК и прокуратуры','УПК РФ','ТК РФ']},
+{name:'Судебная власть',icon:'⚖️',group:'justice',desc:'Рассмотрение дел и разрешение правовых споров в рамках судебных правил проекта.',duties:['Следовать правилам судебной власти.','Обеспечивать последовательность и корректность RP-процесса.','Проверять применимые кодексы и процессуальные документы.'],docs:['Правила судебной власти','ФКЗ «О судебной системе»','УПК РФ']},
+{name:'Правительство',icon:'🏢',group:'service',desc:'Органы исполнительной власти и управление государственными процессами проекта.',duties:['Опираться на профильные акты и бюджетные нормы.','Соблюдать правила распределения и использования государственных средств.','Учитывать регламенты министерств и подведомственных организаций.'],docs:['ФКЗ «О Правительстве»','БК РФ','ТК РФ']},
+{name:'ВС РФ',icon:'🎖️',group:'service',desc:'Военная государственная организация; служба и внутренняя дисциплина определяются уставом и правилами проекта.',duties:['Соблюдать воинский устав и порядок службы.','Выполнять служебные обязанности в рамках правил проекта.','Учитывать специальные нормы для особых правовых режимов.'],docs:['Основные правила государственных организаций','КоАП РФ','УК РФ']},
+{name:'УФСИН',icon:'🔒',group:'service',desc:'Структура исполнения наказаний и содержания лиц под стражей по правилам игрового законодательства.',duties:['Исполнять установленные процедуры и ограничения.','Соблюдать правила обращения с заключёнными.','Не использовать внутриигровые функции вне предусмотренных оснований.'],docs:['Основные правила государственных организаций','УК РФ','Процессуальный кодекс']},
+{name:'ЦГБ №3 / ЦГБ №7',icon:'✚',group:'service',desc:'Медицинские учреждения игрового мира; работа строится на медицинских правилах, трудовых нормах и уставе.',duties:['Оказывать помощь в рамках игровой профессии и регламента.','Соблюдать нормы медицинской документации проекта.','Учитывать территориальные и организационные правила, если они действуют.'],docs:['КоАП РФ','ТК РФ','Основные правила государственных организаций']},
+{name:'СМИ / Москва LIVE',icon:'📡',group:'service',desc:'Государственная медиаструктура: подготовка и распространение новостных и информационных материалов.',duties:['Проверять информацию перед публикацией.','Соблюдать внутренний редакционный регламент.','Учитывать нормы этики и требования проекта.'],docs:['КоАП РФ','ТК РФ','Основные правила государственных организаций']},
+{name:'ФСО',icon:'🛡️',group:'law',desc:'Структура охраны первых лиц и объектов в пределах специальных правил и полномочий.',duties:['Действовать в рамках профильных правил ФСО.','Соблюдать нормы взаимодействия с другими госструктурами.','Не выходить за пределы установленной RP-компетенции.'],docs:['Основные правила государственных организаций','УК РФ','КоАП РФ']},
+{name:'Адвокатура',icon:'📑',group:'justice',desc:'Правовая помощь участникам RP-процессов и защита интересов доверителей в рамках правил проекта.',duties:['Опираться на кодексы и процедуру.','Соблюдать правила адвокатуры и судебной власти.','Проверять допустимость документов и материалов дела.'],docs:['УПК РФ','Процессуальный кодекс','ТК РФ']}
+];
+const crime=[
+{name:'Кафе «Бакшиш»',icon:'☕',desc:'Криминальная организация из публичного гайда по фракциям RMRP.'},
+{name:'СТО «Белозёрское»',icon:'🔧',desc:'Криминальная организация из публичного гайда по фракциям RMRP.'},
+{name:'Бар «Ночные Волки»',icon:'🌙',desc:'Криминальная организация из публичного гайда по фракциям RMRP.'},
+{name:'ЧОП «Синдикат»',icon:'◇',desc:'Криминальная организация из публичного гайда по фракциям RMRP.'}
+];
+const crimeRules=[
+{title:'Основные правила криминальных организаций',desc:'Общие требования к криминальным фракциям и их участникам.',url:'https://forum.rmrp.ru/threads/osnovnye-pravila-kriminalnyx-organizacij.42258/',date:'21.09.2024'},
+{title:'Титульные территории криминальных организаций',desc:'Территориальные правила и связанные с ними ограничения.',url:'https://forum.rmrp.ru/forums/pravila-kriminalnyx-organizacij.309/',date:'Проверяй на форуме'},
+{title:'Правила войны за бизнес',desc:'Специальные правила игровых конфликтов за бизнес.',url:'https://forum.rmrp.ru/forums/pravila-kriminalnyx-organizacij.309/',date:'Проверяй на форуме'},
+{title:'Правила войны за AirDrop',desc:'Отдельная тема правил для соответствующих игровых событий.',url:'https://forum.rmrp.ru/forums/pravila-kriminalnyx-organizacij.309/',date:'Проверяй на форуме'},
+{title:'Правила союзов',desc:'Порядок оформления и ограничения союзов между организациями.',url:'https://forum.rmrp.ru/threads/pravila-sojuzov.42347/',date:'21.09.2024'},
+{title:'Правила рейдов',desc:'Публичная тема о правилах рейдовых событий.',url:'https://forum.rmrp.ru/threads/pravila-rejdov.42257/',date:'21.09.2024'}
+];
+const govRules=[
+{title:'Основные правила государственных организаций',desc:'Общие требования к госслужащим и взаимодействию государственных фракций.',url:'https://forum.rmrp.ru/threads/osnovnye-pravila-gosudarstvennyx-organizacij.42255/',date:'21.09.2024'},
+{title:'Правила Следственного комитета и Прокуратуры',desc:'Профильные положения для следственных и надзорных организаций.',url:'https://forum.rmrp.ru/forums/pravila-gosudarstvennyx-organizacij.310/',date:'03.07.2025'},
+{title:'Правила судебной власти',desc:'Порядок работы судебной системы и поведения участников судебных процессов.',url:'https://forum.rmrp.ru/forums/pravila-gosudarstvennyx-organizacij.310/',date:'21.09.2024'},
+{title:'Правила допросов',desc:'Публичная тема с дополнительными требованиями к процессуальным RP-ситуациям.',url:'https://forum.rmrp.ru/forums/pravila-gosudarstvennyx-organizacij.310/',date:'21.09.2024'},
+{title:'Правила рейдов',desc:'Отдельная тема о проведении рейдовых мероприятий.',url:'https://forum.rmrp.ru/threads/pravila-rejdov.42257/',date:'21.09.2024'}
+];
+const guides=[
+{title:'Как читать кодексы RMRP',icon:'📚',desc:'Начинай с поиска нужной главы, затем сверяй статью, условия применения и санкцию. Не полагайся на пересказ без проверки полного текста.',points:['Определи тип ситуации: административная, уголовная, служебная или процессуальная.','Открой соответствующую карточку документа в базе и проверь указанную редакцию.','Проверь редакцию, исключения и связанные нормы.','Сохрани название документа и номер статьи в заметках, чтобы быстро вернуться к ним.']},
+{title:'Перед вступлением во фракцию',icon:'🪪',desc:'Уточни требования к кандидатам и реальную активность набора на своём сервере.',points:['Посмотри актуальную тему фракции и требования лидера.','Узнай, нужен ли паспорт, медицинская книжка, лицензии или другие документы.','Изучи внутренний устав и правила поведения.','Не ориентируйся на старые расписания и объявления.']},
+{title:'Как не нарушить правила во фракции',icon:'✅',desc:'Базовая памятка по дисциплине и служебному RP.',points:['Не используй должность и игровой функционал вне предусмотренных оснований.','Соблюдай устав, субординацию и правила проекта.','Не выдавай предположения за точную норму закона.','В спорной ситуации попроси ссылку на актуальный пункт.']},
+{title:'Базовые RP-термины',icon:'💬',desc:'Короткая справка по часто используемым обозначениям.',points:['IC — информация и действия внутри игрового мира.','OOC — информация вне игрового мира.','MG — смешивание IC и OOC информации.','PG — нереалистичное поведение персонажа без учёта обстоятельств.','DM — нанесение урона или нападение без достаточной RP-причины; сверяй точное определение с правилами проекта.']},
+{title:'Проверка актуальности',icon:'🕒',desc:'Как понять, что памятка или найденное правило ещё применимы.',points:['Сверь дату последнего редактирования темы.','Учитывай сервер, к которому относится публикация.','Проверь закреплённые темы и сообщения администрации.','При расхождении не применяй неподтверждённый пересказ: отметь материал как требующий проверки.']},
+{title:'Что делать при спорной ситуации',icon:'🧭',desc:'Нейтральный порядок поиска ответа без догадок и конфликтов.',points:['Зафиксируй название документа и номер пункта.','Сверь условия нормы с описанием ситуации.','Проверь, нет ли исключений или более специального правила.','При необходимости обратись к старшему составу или администрации в предусмотренном канале.']}
+];
+const sources=[
+{title:'Общее законодательство RMRP',desc:'Каталог Конституции, кодексов и федеральных актов проекта; в этой вики документы представлены отдельными внутренними карточками.',date:'В каталоге видны обновления отдельных документов в 2026 году.'},
+{title:'Уголовный кодекс RMRP',desc:'Указатель из 114 статей и положений. Для каждой позиции добавлена авторская справочная расшифровка; специальные санкции сверяются отдельно.',date:'Указатель проверен 22.12.2026.'},
+{title:'Кодекс об административных правонарушениях RMRP',desc:'Указатель из 109 статей по общим положениям, общественному порядку, дорожным нормам, госслужбе и документообороту.',date:'Указатель проверен 22.12.2026.'},
+{title:'Правила государственных организаций',desc:'Общие требования к сотрудникам госструктур, служебной дисциплине, документам, юстиции и профильным службам.',date:'Основная тема опубликована 21.09.2024; учитывай последующие обновления.'},
+{title:'Правила криминальных организаций',desc:'Общие требования к организациям, территориям, союзам и отдельным игровым событиям.',date:'Основная тема опубликована 21.09.2024; учитывай последующие обновления.'},
+{title:'Общие правила проекта',desc:'Базовые требования к RP, персонажам, поведению, разделению IC/OOC и взаимодействию с администрацией.',date:'Основная тема опубликована 21.09.2024; учитывай последующие обновления.'},
+{title:'Обзор фракций RMRP',desc:'Публичный обзор государственных и криминальных организаций, использованный для структуры раздела фракций.',date:'08.10.2026.'}
+];
+
+const ukArticles = [
+{ id:'1', n:'1', title:'Уголовное законодательство', group:'basics', summary:'Определяет, что уголовное законодательство проекта строится на положениях самого кодекса.', explain:'Новые нормы об уголовной ответственности должны быть включены в кодекс. Для RP-разбора это означает: ищи конкретную действующую статью УК RMRP, а не опирайся на похожую норму из другого проекта.', example:'Если участник ссылается на несуществующую статью, попроси точное название и номер нормы из действующей редакции RMRP.', penalty:'Статья вводная; отдельное наказание в ней не установлено.', caution:'Не путай игровой УК RMRP с реальным УК РФ.', source:'https://forum.rmrp.ru/threads/ugolovnyj-kodeks-rossijskoj-federacii.58209/' },
+{ id:'2', n:'2', title:'Задачи Уголовного кодекса', group:'basics', summary:'Описывает цели уголовного закона: защита прав, собственности, порядка и безопасности, предупреждение преступлений.', explain:'Это общая статья о назначении кодекса. Она объясняет, зачем существуют уголовные нормы, но не заменяет конкретную статью, по которой квалифицируется поступок.', example:'При разборе происшествия нужно найти норму, описывающую само деяние, а не ссылаться только на общие задачи УК.', penalty:'Самостоятельная санкция не указана.', caution:'Для квалификации нужен конкретный состав из соответствующей главы.', source:'https://forum.rmrp.ru/threads/ugolovnyj-kodeks-rossijskoj-federacii.58209/' },
+{ id:'3', n:'3', title:'Принцип законности', group:'basics', summary:'Преступность деяния и его последствия должны определяться кодексом; применение уголовного закона по аналогии не допускается.', explain:'Нельзя назначать ответственность только потому, что ситуация напоминает другое нарушение. Нужно найти норму и проверить, совпадают ли обстоятельства с её признаками.', example:'Если подходящей статьи нет, нельзя самостоятельно придумать новую квалификацию по аналогии.', penalty:'Статья закрепляет принцип и не содержит отдельной санкции.', caution:'Проверяй точную формулировку и все признаки конкретной статьи.', source:'https://forum.rmrp.ru/threads/ugolovnyj-kodeks-rossijskoj-federacii.58209/' },
+{ id:'4', n:'4', title:'Равенство перед законом', group:'basics', summary:'Устанавливает равное применение уголовного закона независимо от личного или должностного положения.', explain:'Должность или известность персонажа сами по себе не должны подменять проверку обстоятельств и применимой нормы.', example:'При разборе нарушения сотрудника и гражданина нужно опираться на факты и соответствующие нормы, а не только на статус участника.', penalty:'Самостоятельная санкция не указана.', caution:'Особые полномочия должностных лиц рассматриваются отдельными нормами и регламентами.', source:'https://forum.rmrp.ru/threads/ugolovnyj-kodeks-rossijskoj-federacii.58209/' },
+{ id:'5', n:'5', title:'Принцип вины', group:'basics', summary:'Ответственность связывается с действиями или бездействием, в отношении которых установлена вина.', explain:'Нельзя автоматически считать персонажа виновным только из-за наступившего результата. Важно установить его действия и связь с событием.', example:'Сам факт ущерба ещё не показывает, кто и при каких обстоятельствах его причинил; требуется разбор фактов.', penalty:'Самостоятельная санкция не указана.', caution:'Процедуру установления обстоятельств регулируют также процессуальные документы RMRP.', source:'https://forum.rmrp.ru/threads/ugolovnyj-kodeks-rossijskoj-federacii.58209/' },
+{ id:'7', n:'7', title:'Основание уголовной ответственности', group:'basics', summary:'Основанием является деяние, содержащее все признаки состава преступления, предусмотренного УК.', explain:'Одного подозрения недостаточно. Установленные обстоятельства сопоставляют с признаками конкретного состава.', example:'Перед квалификацией нужно определить конкретную норму и проверить каждый обязательный признак.', penalty:'Вид и размер наказания определяются конкретной статьёй Особенной части.', caution:'Не путай основание ответственности с процедурой задержания или рассмотрения дела.', source:'https://forum.rmrp.ru/threads/ugolovnyj-kodeks-rossijskoj-federacii.58209/' },
+{ id:'8', n:'8', title:'Действие уголовного закона во времени', group:'basics', summary:'Учитывается закон, действовавший во время деяния; более мягкий закон может улучшать положение лица.', explain:'Для старого события важны дата происшествия и редакция кодекса на тот момент. Затем проверяют, изменилось ли правило и как поправка влияет на положение игрока.', example:'Если после события редакция смягчила ответственность, нужно проверить предусмотренное статьёй правило об обратной силе.', penalty:'Статья определяет применимую редакцию, а не отдельное наказание.', caution:'Сверяй дату вступления поправки в силу, а не только дату публикации.', source:'https://forum.rmrp.ru/threads/ugolovnyj-kodeks-rossijskoj-federacii.58209/' },
+{ id:'20', n:'20', title:'Понятие и цели наказания', group:'punishment', summary:'Описывает наказание как меру государственного принуждения и перечисляет его цели.', explain:'Наказание применяется в установленном порядке к лицу, признанному виновным. Меру нельзя выбирать произвольно — нужно соблюдать санкцию и процедуру.', example:'Уполномоченное лицо должно сверить пределы наказания и процессуальный порядок, прежде чем применять меру.', penalty:'Конкретный вид и размер определяются санкцией применимой статьи и общими правилами.', caution:'Формулировки и полномочия сверяй с текущей редакцией RMRP.', source:'https://forum.rmrp.ru/threads/ugolovnyj-kodeks-rossijskoj-federacii.192072/' },
+{ id:'21', n:'21', title:'Виды наказаний', group:'punishment', summary:'В опубликованной редакции перечислены штраф, запрет занимать должности, лишение звания и арест.', explain:'Это перечень возможных видов мер, а не разрешение применять любую из них к каждому нарушению. Конкретный вариант указывается в санкции статьи.', example:'Если санкция конкретного состава предусматривает определённую меру, нельзя самовольно добавлять другую.', penalty:'Точные пределы ищи в соответствующих статьях кодекса.', caution:'Проверь, не менялся ли перечень в новой редакции.', source:'https://forum.rmrp.ru/threads/ugolovnyj-kodeks-rossijskoj-federacii.192072/' },
+{ id:'22', n:'22', title:'Штраф', group:'punishment', summary:'Описывает штраф как денежное взыскание в пределах, установленных кодексом.', explain:'Размер штрафа не выбирают произвольно: он должен соответствовать санкции конкретной статьи и общим правилам назначения наказания.', example:'Сначала найди санкцию статьи, затем проверь установленные ею пределы и применимые общие положения.', penalty:'Сумма зависит от санкции конкретного состава; здесь она не обобщается.', caution:'Не используй сумму из старого скриншота без проверки актуальной редакции.', source:'https://forum.rmrp.ru/threads/ugolovnyj-kodeks-rossijskoj-federacii.192072/' },
+{ id:'27', n:'27', title:'Обстоятельства, смягчающие наказание', group:'punishment', summary:'Среди примеров в доступном тексте названы раскаяние, добровольное прекращение нарушения, сообщение о преступлении и возмещение вреда.', explain:'Такие обстоятельства могут учитываться при назначении наказания, но не означают автоматическое освобождение от ответственности.', example:'Добровольное прекращение противоправного поведения и содействие разбору ситуации могут быть учтены, если соответствуют условиям нормы.', penalty:'Статья не устанавливает отдельный фиксированный срок или штраф.', caution:'Проверь полный список обстоятельств в действующей редакции.', source:'https://forum.rmrp.ru/threads/ugolovnyj-kodeks-rossijskoj-federacii.192072/' },
+{ id:'37', n:'37', title:'Убийство', group:'person', summary:'В опубликованном тексте описывает умышленное причинение смерти другому человеку; отдельно выделены квалифицирующие обстоятельства.', explain:'Для квалификации нужно проверить умышленный характер деяния и признаки, указанные в соответствующей части статьи.', example:'В игровом разборе сопоставляют установленные обстоятельства с частями статьи; одного неподтверждённого утверждения недостаточно.', penalty:'Точная санкция не переносится из старой публикации. Проверь актуальную часть статьи и редакцию выбранного сервера.', caution:'Это внутриигровые значения из публикации RMRP, не реальные правовые рекомендации.', source:'https://forum.rmrp.ru/threads/ugolovnyj-kodeks-rossijskoj-federacii.58209/' },
+{ id:'38', n:'38', title:'Причинение тяжкого вреда здоровью', group:'person', summary:'Посвящена причинению тяжкого вреда здоровью и отдельным квалифицирующим обстоятельствам.', explain:'Для квалификации проверяют степень вреда и признаки соответствующей части статьи. Нельзя определять состав только по субъективной оценке участника.', example:'В RP-ситуации используют установленные игровые обстоятельства и предусмотренное правилами подтверждение состояния персонажа.', penalty:'Точная санкция не переносится из старой публикации. Проверь актуальную часть статьи и редакцию выбранного сервера.', caution:'Это игровые значения из публикации, а не медицинская оценка.', source:'https://forum.rmrp.ru/threads/ugolovnyj-kodeks-rossijskoj-federacii.58209/' },
+{ id:'39', n:'39', title:'Угроза убийством или причинением тяжкого вреда', group:'person', summary:'Речь идёт об угрозе, если имелись основания опасаться её осуществления.', explain:'Не всякая грубая фраза автоматически соответствует составу. Важны содержание угрозы и обстоятельства ситуации.', example:'При RP-разборе учитывают контекст, содержание сказанного и признаки статьи, а не вырывают фразу из разговора.', penalty:'Точная санкция не переносится из старой публикации. Проверь актуальную часть статьи и редакцию выбранного сервера.', caution:'Квалификация зависит от установленных признаков конкретной нормы.', source:'https://forum.rmrp.ru/threads/ugolovnyj-kodeks-rossijskoj-federacii.58209/' }
+];
+
+
+
+/* Expanded internal reference. All explanations below are original summaries, not copied forum text. */
+const projectRules = [
+ {id:'pr-general',title:'Общие положения проекта',icon:'📌',desc:'Что такое RP на сервере, как действуют правила и почему важна последняя редакция.',points:['Игра строится на отыгрыше роли персонажа и последовательности событий.','Правила проекта обязательны для всех участников; незнание нормы само по себе не отменяет её применение.','Администрация может обновлять правила и разбирать спорные случаи с учётом опубликованных требований и прецедентов.','Игровое время и контекст сервера могут быть заданы отдельно от реального мира.','В спорной ситуации указывай конкретный пункт, дату события и выбранный сервер.']},
+ {id:'pr-character',title:'Персонаж и имя',icon:'🪪',desc:'Требования к имени персонажа и его соответствию атмосфере игрового мира.',points:['Используй формат имени и фамилии, предусмотренный правилами проекта.','Имя должно выглядеть правдоподобно для сеттинга и соответствовать персонажу.','Не используй оскорбления, провокационные формулировки и имитацию известных реальных лиц.','Не меняй биографию персонажа задним числом так, чтобы обходить последствия уже сыгранных событий.','Перед сменой имени проверь действующий порядок и ограничения сервера.']},
+ {id:'pr-rp',title:'Качество RolePlay и поведение персонажа',icon:'🎭',desc:'Как поддерживать последовательную игру и не ломать сцену другим участникам.',points:['Действуй исходя из того, что персонаж реально мог знать и видеть в сцене.','Учитывай окружение, последствия событий и реакцию других участников.','Не навязывай другим игрокам исход сцены и не описывай за них действия без основания.','Не превращай RP-сцену в спор о правилах посреди игрового эпизода; спорные моменты разбирай отдельно.','Не прерывай сцену без причины и не используй системные возможности для получения нечестного преимущества.']},
+ {id:'pr-ic-ooc',title:'IC, OOC и MetaGaming',icon:'💬',desc:'Разделение информации персонажа и информации игрока.',points:['IC — то, что существует внутри мира и доступно персонажу в рамках сцены.','OOC — сообщения и сведения вне игрового мира: личные переписки, Discord, обсуждения и техническая информация.','Не используй OOC-сведения для решений персонажа, если он не мог получить их IC.','Не передавай через внешние каналы информацию, которая меняет ход текущей IC-сцены.','Если неясно, откуда персонаж узнал факт, остановись и проверь, был ли для этого RP-источник.']},
+ {id:'pr-nonrp',title:'Нереалистичное поведение и злоупотребления',icon:'⚠️',desc:'Общие ограничения на действия, которые ломают логику сцены или используют игровые механики не по назначению.',points:['Не используй игровые механики вопреки их назначению или логике происходящего.','Не провоцируй игроков только ради получения погони, конфликта или реакции.','Не взаимодействуй с персонажем, который отмечен системой как AFK, кроме прямо предусмотренных правилами исключений.','Не изменяй поведение персонажа так, чтобы искусственно избежать последствий уже начатой сцены.','Перед спорным действием проверь, предусмотрено ли оно правилами и есть ли IC-причина.']},
+ {id:'pr-commands',title:'RP-команды /me, /do и /todo',icon:'⌨️',desc:'Для чего нужны текстовые команды отыгрыша и как не подменять ими игровой функционал.',points:['/me описывает действие, которое совершает персонаж. Пиши коротко и от лица своего персонажа.','/do описывает состояние или факт сцены, который может быть проверен другими участниками. Не используй команду для обмана или одностороннего навязывания результата.','/todo объединяет действие и реплику персонажа, когда это уместно по контексту.','Не отыгрывай текстом действие, которое уже выполняется или проверяется встроенным игровым функционалом.','Отыгрыш должен оставлять другим участникам возможность ответить и продолжить сцену.']},
+ {id:'pr-bugs',title:'Баги, ошибки и честная игра',icon:'🧩',desc:'Ответственное обращение с ошибками проекта и игровыми недочётами.',points:['Не используй найденную ошибку для получения преимущества или обхода ограничений.','Не распространяй способы эксплуатации ошибок и не подталкивай других к их использованию.','Собери безопасное описание проблемы: где проявилась, что ожидалось и что произошло.','Передай сведения в предусмотренный проектом канал обратной связи.','Не удаляй и не изменяй материалы, необходимые для рассмотрения обращения.']},
+ {id:'pr-property',title:'Имущество и ресурсы организации',icon:'📦',desc:'Общие принципы ответственного обращения с общими запасами, транспортом и средствами фракции.',points:['Используй имущество организации только для целей, предусмотренных её регламентом.','Учитывай лимиты, разрешения руководства и установленный порядок выдачи.','Не перемещай общие ресурсы в личное пользование без основания.','Для спорной операции сохраняй подтверждение разрешения, если правила его требуют.','Точные сроки, лимиты и ответственность бери из актуальных правил конкретной организации.']},
+ {id:'pr-chat',title:'Чаты и общение',icon:'🗨️',desc:'Соблюдение границ между игровым общением, служебными каналами и OOC-коммуникацией.',points:['Используй каждый чат по его назначению.','Не перегружай служебные каналы посторонними сообщениями и OOC-терминами.','Не оскорбляй игроков, не провоцируй конфликт и не публикуй чужие личные данные.','Если нужно обсудить правила, вынеси разговор из активной IC-сцены в допустимый OOC-канал.','Соблюдай отдельные регламенты государственных новостей, рации и объявлений.']},
+ {id:'pr-admin',title:'Взаимодействие с администрацией',icon:'🛡️',desc:'Как обращаться по спорным ситуациям и корректно предоставлять материалы.',points:['Излагай обращение спокойно и по фактам.','Указывай примерное время события, сервер, участников и конкретный пункт правил.','Предоставляй исходные материалы без монтажа, который меняет смысл события.','Не выдавай предположения за подтверждённые факты и не имитируй полномочия администрации.','Соблюдай правила общения с администрацией и сроки сохранения доказательств.']},
+ {id:'pr-updates',title:'Редакции и обновления',icon:'🕒',desc:'Как понимать дату публикации, последнего изменения и применимую редакцию.',points:['Дата создания темы не всегда совпадает с датой последней правки.','Проверь, к какому серверу относится документ и не опубликовано ли специальное дополнение.','Учитывай дату события: новая редакция может применяться не ко всем прошлым ситуациям.','При расхождении краткого пересказа и текста документа приоритет имеет актуальный текст RMRP.','В этой вики дата проверки показывает только момент сверки, а не обещание, что правило не менялось позже.']}
+];
+
+const koapCatalog = [
+['1.1','Законодательство об административных правонарушениях','general'],['1.2','Задачи административного законодательства','general'],['1.3','Равенство перед законом','general'],['1.4','Презумпция невиновности','general'],['1.5','Действие административных норм во времени и пространстве','general'],
+['2.1','Понятие административного правонарушения','general'],['2.2','Формы вины','general'],['2.3','Положение утратило силу','general'],['2.4','Ответственность должностных лиц','service'],['2.5','Ответственность владельцев транспорта','traffic'],
+['3.1','Цели административного наказания','general'],['3.2','Малозначительность и освобождение от ответственности','general'],['3.3','Предупреждение','general'],['3.4','Административный штраф','general'],['3.5','Лишение права управления транспортом','traffic'],['3.6','Административный арест','general'],['3.7','Конфискация в предусмотренных законом случаях','general'],
+['4.1','Общие правила назначения административного наказания','general'],['4.2','Смягчающие обстоятельства','general'],['4.3','Отягчающие обстоятельства','general'],['4.4','Срок административной ответственности','general'],['4.5','Несколько административных правонарушений','general'],['4.6','Выбор меры административного наказания','general'],['4.7','Ответственность государственного служащего','service'],
+['5.1','Порядок рассмотрения обращений граждан','service'],['5.2','Оскорбление','public'],['5.3','Дискриминация','public'],['5.4','Положение утратило силу','general'],['5.5','Нарушение тайного голосования','public'],['5.6','Агитация в день голосования','public'],
+['6.1','Воспрепятствование оказанию медицинской помощи','service'],['6.2','Территориальный порядок получения медицинской помощи','service'],['6.3','Неоказание медицинской помощи','service'],['6.4','Отсутствие действующей медицинской книжки у сотрудника','service'],['6.5','Непрохождение медицинской проверки организацией','service'],['6.6','Неоплата медицинских услуг','service'],
+['7.1','Проникновение на частную территорию','public'],['7.2','Нарушение неприкосновенности имущества','public'],['7.3','Попытка угона транспортных средств','traffic'],['7.4','Нарушения правил охоты и природопользования','public'],['7.5','Нарушение правил рыболовства и природопользования','public'],
+['8.1','Мелкое хулиганство','public'],['8.2','Побои','public'],['8.3','Нарушение специальных требований общественного порядка','public'],['8.4','Попрошайничество в общественных местах','public'],['8.5','Заведомо ложный вызов','public'],['8.6','Нарушение установленного порядка публичных мероприятий','public'],['8.7','Неповиновение законному распоряжению','public'],['8.8','Клевета','public'],['8.9','Невыполнение законных требований уполномоченных лиц','service'],['8.10','Нарушение порядка исполнительного производства','service'],['8.11','Нарушение режима охраняемых территорий','public'],['8.12','Нарушение правил идентификации в общественных местах','public'],['8.13','Нарушение специальных ограничений общественного порядка','public'],['8.14','Нарушение специальных ограничений в общественных местах','public'],['8.15','Нарушение особого правового режима','public'],['8.16','Отказ предоставить предусмотренную правилами информацию','service'],
+['9.1','Отсутствие необходимых документов при управлении транспортом','traffic'],['9.2','Непредоставление документов по законному требованию','traffic'],['9.3','Нарушение правил регистрации транспортного средства','traffic'],['9.4','Нарушение требований к оснащению транспортного средства','traffic'],['9.5','Эксплуатация технически неисправного транспорта','traffic'],['9.6','Нарушение ПДД пешеходами и велосипедистами','traffic'],['9.7','Нарушение правил посадки и высадки пассажиров','traffic'],['9.8','Игнорирование законного требования остановиться','traffic'],['9.9','Несоблюдение дорожных знаков и разметки','traffic'],['9.10','Небезопасное использование преимущества спецтранспорта','traffic'],['9.11','Нарушение правил использования аварийной сигнализации','traffic'],['9.12','Нарушение требований к освещению транспорта','traffic'],['9.13','Нарушение правил использования звуковых сигналов','traffic'],['9.14','Проезд на запрещающий сигнал светофора','traffic'],['9.15','Нарушение требований стоп-линии','traffic'],['9.16','Нарушение правил подачи сигнала поворота','traffic'],['9.17','Непредоставление преимущества при перестроении','traffic'],['9.18','Поворот из неподходящей полосы','traffic'],['9.19','Нарушение правил выполнения поворота','traffic'],['9.20','Нарушение правил движения по полосам','traffic'],['9.21','Повреждение дорожной инфраструктуры','traffic'],['9.22','Выезд на полосу встречного движения','traffic'],['9.23','Нарушение правил выбора полосы','traffic'],['9.24','Нарушение требований дорожной разметки','traffic'],['9.25','Движение по разделительным полосам и обочинам','traffic'],['9.26','Несоблюдение безопасной дистанции и интервала','traffic'],['9.27','Нарушение правил обгона спецтранспорта','traffic'],['9.28','Нарушение запрета на обгон','traffic'],['9.29','Создание помех при обгоне','traffic'],['9.30','Остановка или стоянка на пешеходном переходе','traffic'],['9.31','Остановка или стоянка в зоне остановки маршрутного транспорта','traffic'],['9.32','Остановка или стоянка с созданием помех движению','traffic'],['9.33','Иные нарушения правил остановки и стоянки','traffic'],['9.34','Нарушение правил проезда перекрёстка без создания опасности','traffic'],['9.35','Опасное нарушение правил проезда перекрёстка','traffic'],['9.36','Нарушение правил движения по автомагистрали','traffic'],['9.37','Непредоставление преимущества другому транспорту','traffic'],['9.38','Непредоставление преимущества маршрутному транспорту','traffic'],['9.39','Непредоставление преимущества на главной дороге','traffic'],['9.40','Непредоставление преимущества пешеходам и велосипедистам','traffic'],['9.41','Оставление места дорожно-транспортного происшествия','traffic'],['9.42','Нарушение требований безопасности при управлении транспортом','traffic'],['9.43','Невыполнение предусмотренного законом требования проверки состояния водителя','traffic'],['9.44','Опасное вождение','traffic'],['9.45','Превышение установленной скорости','traffic'],
+['10.1','Несоблюдение требований к внешнему виду','service'],['10.2','Нарушение служебной этики','service'],['10.3','Нарушение порядка уведомления о воздушном перемещении','service'],['10.4','Иные нарушения правил воздушного пространства','service'],['11.1','Нарушение оформления реквизитов документов','service'],['11.2','Нарушение общих требований к созданию документов','service'],['11.3','Нарушение специальных требований к созданию документов','service']
+];
+function koapGroupLabel(g){return ({general:'Общие положения',public:'Общественный порядок',traffic:'Дорожные нормы',service:'Госслужба и документы'})[g]||'КоАП';}
+const koapArticles = koapCatalog.map(([n,title,group])=>{
+ const explainer={
+  general:'Эта позиция задаёт общий принцип административной ответственности или порядок назначения меры. Сначала проверь, действительно ли ситуация относится к административному правонарушению, затем прочитай все условия и исключения статьи.',
+  public:'Эта норма относится к общественному порядку и соблюдению прав других участников. Для RP-разбора важны точные обстоятельства, место, контекст и формулировка статьи; одного конфликта или предположения недостаточно.',
+  traffic:'Эта статья касается правил безопасного и корректного дорожного движения в игровом мире. Сверяй фактическое событие с соответствующим пунктом ПДД и учитывай дорожную обстановку, разметку и специальные условия нормы.',
+  service:'Эта норма относится к служебным обязанностям, профессиональной этике или оформлению документов. Нужно определить должностную роль участника, его обязанности и то, какое именно требование регламента применимо.'
+ }[group];
+ const examples={
+  general:'Пример RP-разбора: участники определяют, какая административная норма применима, отдельно проверяют вину, условия и обстоятельства, влияющие на решение.',
+  public:'Пример RP-разбора: стороны фиксируют событие и контекст, затем сопоставляют их с признаками статьи. Нельзя автоматически считать нарушение доказанным только по жалобе.',
+  traffic:'Пример RP-разбора: описывается дорожная ситуация, после чего проверяются применимый пункт ПДД и соответствующая статья КоАП. Важны подтверждённые обстоятельства, а не только итог эпизода.',
+  service:'Пример RP-разбора: проверяются должностные обязанности, содержание документа или служебного действия и применимая редакция ведомственного регламента.'
+ }[group];
+ return {id:'koap-'+n.replace(/[^0-9]/g,'-'),n,title,group,summary:`Статья ${n} КоАП RMRP — ${title.toLocaleLowerCase('ru-RU')}.`,explain:`${explainer} Название карточки дано как ориентир, а точный состав нарушения определяется полным текстом нормы.`,example:examples,penalty:'Размер и вид санкции намеренно не фиксируются в пересказе: они могут зависеть от части статьи, исключений и редакции выбранного сервера. Сверяй действующий текст КоАП RMRP.',caution:'Проверь дату последней правки, сервер, все части статьи, примечания, исключения и связанные процессуальные требования.'};
+});
+
+const ukCatalog = [
+['6','Принцип справедливости и гуманизма','basics'],['9','Действие уголовного закона в отношении лиц','basics'],['10','Понятие преступления','basics'],['10-1','Оконченное и неоконченное преступление','basics'],['10-2','Приготовление и покушение','basics'],['10-3','Добровольный отказ','basics'],['10-4','Формы вины','basics'],['10-5','Умышленное деяние','basics'],['10-6','Неосторожное деяние','basics'],['11','Рецидив преступлений','basics'],['12','Категории преступлений','basics'],['13','Совокупность преступлений','basics'],['14','Понятие соучастия','basics'],['15','Виды соучастников','basics'],['16','Ответственность соучастников','basics'],['17','Необходимая оборона','basics'],['18','Причинение вреда при задержании','basics'],['18-1','Физическое или психическое принуждение','basics'],['19','Исполнение приказа или распоряжения','basics'],
+['23','Лишение права занимать должности или вести определённую деятельность','punishment'],['24','Лишение специального или воинского звания','punishment'],['25','Арест или лишение свободы','punishment'],['26','Общие правила назначения наказания','punishment'],['28','Обстоятельства, отягчающие наказание','punishment'],['29','Наказание за деяние в соучастии','punishment'],['30','Наказание по совокупности преступлений','punishment'],['30-1','Назначение более мягкого наказания','punishment'],['31','Освобождение от уголовной ответственности судом','punishment'],['32','Сроки давности','punishment'],['33','Освобождение или сокращение срока под залог','punishment'],['33-1','Помилование','punishment'],['34','Меры медицинского характера','punishment'],['35','Судебный штраф','punishment'],['36','Конфискация имущества','punishment'],
+['40','Специальная норма раздела о личной неприкосновенности','person'],['41','Похищение человека','person'],['42','Незаконное лишение свободы','person'],['43','Неприкосновенность жилища','property'],['44','Кража','property'],['45','Присвоение или растрата','property'],['46','Грабёж','property'],['47','Разбой','property'],['48','Умышленное повреждение имущества','property'],['48-1','Порча государственной собственности','property'],['49','Неправомерное завладение транспортом','property'],['50','Незаконная предпринимательская деятельность','property'],['51','Незаконное создание или реорганизация юридического лица','property'],['52','Уклонение от обязательных платежей организацией','property'],
+['53','Специальная норма раздела общественной безопасности','public'],['54','Несообщение о преступлении','public'],['55','Специальная норма раздела общественной безопасности','public'],['56','Заведомо ложное сообщение об угрозе общественной безопасности','public'],['57','Специальная норма раздела общественной безопасности','public'],['58','Специальная норма раздела общественной безопасности','public'],['59','Неправомерное завладение транспортным средством специального назначения','public'],['60','Массовые нарушения общественного порядка','public'],['61','Хулиганство','public'],['62','Нарушение режима закрытых объектов','public'],['63','Специальная статья раздела общественной безопасности','public'],['64','Специальная статья раздела охраны здоровья населения','public'],['64-1','Специальная статья раздела охраны здоровья населения','public'],['65','Специальная статья раздела общественной нравственности','public'],['66','Жестокое обращение с животными','public'],['67','Неуплата или отказ от уплаты штрафа','public'],['68','Нарушение правил дорожного движения','traffic'],
+['69','Государственная измена','state'],['70','Посягательство на жизнь государственного или общественного деятеля','state'],['71','Специальная норма раздела государственной безопасности','state'],['72','Специальная норма раздела государственной безопасности','state'],['73','Призывы к действиям против безопасности государства','state'],['74','Разглашение охраняемой государственной информации','state'],['75','Незаконное получение охраняемой государственной информации','state'],['76','Злоупотребление должностными полномочиями','state'],['77','Превышение должностных полномочий','state'],['78','Неисполнение приказа','state'],['79','Получение или дача взятки','state'],['80','Халатность','state'],['81','Воспрепятствование правосудию и расследованию','justice'],['82','Неправомерное влияние на уголовное дело','justice'],['83','Неправомерное влияние на судебное дело','justice'],['84','Неуважение к суду','justice'],['85','Привлечение заведомо невиновного к ответственности','justice'],['86','Заведомо ложный донос','justice'],['86-1','Ложное показание или неправильный перевод','justice'],['86-2','Отказ свидетеля или потерпевшего от показаний','justice'],['87','Побег из места содержания под стражей','justice'],['88','Неисполнение судебного акта','justice'],['88-1','Неисполнение решения прокуратуры или следственного органа','justice'],['88-2','Неисполнение законного акта прокурорской проверки','justice'],['89','Посягательство на жизнь сотрудника правоохранительного органа','justice'],['90','Насилие в отношении представителя власти','justice'],['91','Оскорбление представителя власти','justice'],['92','Подделка или оборот поддельных документов','justice'],['93','Помеха деятельности государственного органа','justice'],['94','Присвоение полномочий должностного лица','justice'],['95','Надругательство над государственными символами','state'],['96','Повреждение объектов культурного наследия','state'],['97','Повреждение мемориальных объектов','state'],['98','Надругательство над местами захоронения','state'],['99','Подкуп избирателей','state']
+];
+const ukGroupExplainers={
+ basics:'Эта статья относится к общим принципам уголовного законодательства: она помогает понять, когда и на каких основаниях норма может применяться. Сама по себе общая статья не заменяет конкретный состав правонарушения.',
+ punishment:'Эта статья объясняет один из вопросов назначения, вида или прекращения уголовно-правовой меры. Её нужно читать вместе с нормой о конкретном деянии и общими правилами назначения наказания.',
+ person:'Эта норма относится к охране прав и личной неприкосновенности человека. Для RP-разбора важны подтверждённые обстоятельства и точные признаки состава; эмоциональной оценки или одного заявления недостаточно.',
+ property:'Эта статья относится к защите имущества и имущественных интересов. При разборе отделяй подтверждённое действие от спора о владении, случайного ущерба и иных обстоятельств, которые могут менять квалификацию.',
+ public:'Эта норма относится к общественной безопасности или порядку. Проверяй, подпадает ли установленное событие под конкретные признаки статьи, а также учитывай исключения и специальные условия.',
+ state:'Эта статья касается охраны государственного порядка, интересов службы или исполнения публичных обязанностей. Важны статус участника, его реальные полномочия в рамках проекта и подтверждённые обстоятельства.',
+ justice:'Эта норма относится к защите правосудия и корректности процессуальных процедур. Сопоставляй факты с текстом статьи и отделяй нарушение установленного порядка от обычного несогласия с решением.',
+ traffic:'Эта статья относится к безопасности движения и эксплуатации транспорта. Для квалификации нужны описание события, применимое правило движения и подтверждённые обстоятельства.'
+};
+const ukGroupExamples={
+ basics:'Пример RP-разбора: участники определяют редакцию нормы, проверяют обязательные признаки и устанавливают, есть ли правовое основание применять конкретную статью.',
+ punishment:'Пример RP-разбора: после установления применимой статьи отдельно проверяют общие правила наказания, возможные обстоятельства и допустимые последствия.',
+ person:'Пример RP-разбора: стороны фиксируют событие и доступные подтверждения, затем сверяют их с условиями статьи, не додумывая детали за участников.',
+ property:'Пример RP-разбора: сначала устанавливают, кому принадлежит имущество и что именно подтверждено, а затем проверяют, соответствует ли событие признакам статьи.',
+ public:'Пример RP-разбора: участники восстанавливают нейтральную хронологию события и сверяют её с условиями статьи и действующими ограничениями.',
+ state:'Пример RP-разбора: проверяются должность персонажа, пределы его компетенции и конкретное действие, которое описано в материалах.',
+ justice:'Пример RP-разбора: проверяется, какое процессуальное правило действовало и какие факты подтверждают его нарушение или соблюдение.',
+ traffic:'Пример RP-разбора: фиксируются место и обстоятельства дорожного события, после чего сопоставляются соответствующий пункт ПДД и статья КоАП/УК.'
+};
+for(const [n,title,group] of ukCatalog){if(!ukArticles.some(a=>a.n===n)){ukArticles.push({id:'uk-'+n.replace(/[^0-9]/g,'-'),n,title,group,summary:`Статья ${n} УК RMRP — ${title.toLocaleLowerCase('ru-RU')}.`,explain:`${ukGroupExplainers[group]||'Эта статья описывает отдельную правовую ситуацию в игровом законодательстве.'} Конкретные условия определяются полным текстом статьи ${n} и её частями.`,example:ukGroupExamples[group]||'Пример RP-разбора: участники фиксируют обстоятельства, отделяют факты от предположений и сверяют применимую норму.',penalty:'Конкретная санкция в этой краткой карточке не указывается. Проверь актуальную часть статьи и редакцию выбранного сервера.',caution:'Не заменяй текст статьи догадкой по названию. Учитывай примечания, исключения и связанные процессуальные правила.'});}}
+
+const govRuleNotes = [
+ {title:'Общие обязанности госслужащего',desc:'Базовые требования к сотрудникам государственных организаций.',points:['Соблюдай должностные полномочия и внутренний устав.','Не используй служебный статус для личной выгоды или давления на игроков.','Служебное действие должно иметь RP-основание и соответствовать применимой процедуре.','Исключения и специальные условия проверяй по конкретной фракции и редакции правил.']},
+ {title:'Полномочия и служебная дисциплина',desc:'Разбор запрета на превышение полномочий и требований к корректному поведению.',points:['Не применяй меры, не предусмотренные нормами или уставом.','Не используй служебные инструменты ради шутки, провокации или мести.','Фиксируй основания ключевых процессуальных действий так, как требует регламент.','При сомнении передай вопрос старшему составу, а не придумывай собственное полномочие.']},
+ {title:'Документы и доказательства',desc:'Общие требования к оформлению материалов и подтверждению служебных действий.',points:['Проверяй реквизиты, даты и относимость документов к ситуации.','Не меняй содержание доказательств и не выдавай пересказ за оригинал.','Сохраняй материалы в предусмотренном регламентом формате и сроке.','Не делай вывод о виновности только по одному неподтверждённому сообщению.']},
+ {title:'Следствие и прокуратура',desc:'Профильные рамки для следственных и надзорных организаций.',points:['Разделяй сбор материалов, процессуальные решения и надзорные функции.','Проверяй компетенцию конкретного подразделения по его правилам.','Используй применимые положения УПК и процессуального кодекса RMRP.','Не подменяй судебное решение личным мнением сотрудника.']},
+ {title:'Судебная власть и адвокатура',desc:'Общие принципы поведения участников судебного RP.',points:['Соблюдай регламент заседания и процессуальные роли участников.','Стороны должны опираться на факты, документы и применимые нормы.','Разделяй позицию участника дела и установленное судом обстоятельство.','Порядок обжалования и сроки проверяй по текущему судебному регламенту.']},
+ {title:'Профильные службы и ведомства',desc:'Особенности медицины, транспорта, армии, ФСИН и иных государственных служб.',points:['Соблюдай профильный устав и дополняющие правила организации.','Не переноси полномочия одной фракции на другую.','Используй документы, относящиеся к конкретной службе и серверу.','Общие правила госорганизаций действуют вместе со специальными нормами.']}
+];
+govRuleNotes.push(
+ {title:'Правила опросов и процессуального общения',desc:'Общие требования к корректному RP-взаимодействию и соблюдению процессуальных ролей.',points:['Учитывай правила организации и процессуальные документы RMRP.','Не приписывай участникам слова, ответы или действия, которых они не совершали.','Соблюдай корректное общение и не подменяй игровую процедуру личными договорённостями.','Конкретный порядок и ограничения сверяй с последней редакцией профильных правил.']},
+ {title:'Правила специальных мероприятий государственных организаций',desc:'Общие требования к служебным событиям, формальным основаниям и взаимодействию ведомств.',points:['Убедись, что событие предусмотрено актуальными правилами и относится к компетенции организации.','Соблюдай межведомственные ограничения и установленное распределение ролей.','Не придумывай полномочия и не используй регламент другой фракции вместо своего.','Карточка не описывает оперативные сценарии; важны только рамки допустимости и соблюдение правил.']}
+);
+const crimeRuleNotes = [
+ {title:'Общие правила криминальных организаций',desc:'Основные ограничения для криминальных фракций и их участников.',points:['Общие правила проекта действуют для участников криминальных организаций наравне с другими игроками.','Для игровых событий применяются специальные пункты соответствующего регламента.','Территории, состав участников и допустимое взаимодействие проверяются по действующей теме.','Не считай краткую памятку разрешением на действие, если специальный пункт устанавливает ограничения.']},
+ {title:'Угон транспорта',desc:'Отдельная тема правил игровых сценариев с транспортом.',points:['Проверь, допускается ли такой сценарий в выбранной зоне и на конкретном сервере.','Участники должны соблюдать требования к началу сцены и её непрерывности.','Не используй игровые механики для обхода ограничений или искусственного завершения эпизода.','Срок наказания и исключения сверяй по актуальному пункту, а не по старой карточке.']},
+ {title:'Ограбление квартир',desc:'Правила соответствующих игровых событий и участия сторон.',points:['Проверь, какой тип события проводится и какие правила к нему относятся.','Соблюдай требования к составу участников и запреты на постороннюю помощь.','Исключения должны быть прямо предусмотрены действующей нормой.','Не превращай пересказ правил в тактическую инструкцию; карточка объясняет только рамки допустимости.']},
+ {title:'Титульные территории',desc:'Правила территориального статуса организаций и ограничения взаимодействия.',points:['Проверь, закреплена ли территория за организацией и какие правила действуют для неё.','Не считай любой визит нарушением: учитывай специальные исключения и контекст.','Не проводи действия, которые специальный регламент прямо ограничивает.','При споре фиксируй сервер, место и время, затем сверяй точный пункт.']},
+ {title:'Союзы между организациями',desc:'Порядок признания и ограничения союзов.',points:['Учитывай только союз, оформленный предусмотренным проектом способом.','Устная договорённость или дружба участников не обязательно означает официальный союз.','Проверь ограничения на совместное участие в конкретных событиях.','Не предполагай наличие исключения без подтверждения его оформления.']},
+ {title:'Войны за бизнес и специальные события',desc:'Общие рамки регламентированных фракционных событий.',points:['Событие проводится по специальному регламенту и его условиям.','До начала стороны должны понимать, какие ограничения и исключения применяются.','Не используй сторонние договорённости для обхода опубликованных условий.','Тактические действия и пошаговые сценарии в этой памятке не описываются.']},
+ {title:'Рейды и специальные мероприятия',desc:'Общие требования к формальному основанию и соблюдению процедуры.',points:['Проверь, что событие предусмотрено актуальным регламентом.','Действия участников должны соответствовать установленной процедуре и серверным ограничениям.','Не подменяй подтверждённое основание догадками или OOC-информацией.','Подробности полномочий, исключений и санкций сверяй с редакцией конкретного правила.']}
+];
+crimeRuleNotes.push(
+ {title:'Правила событий AirDrop',desc:'Отдельная тема для регламентированных игровых событий и условий участия.',points:['Проверь, какие ограничения действуют для выбранного события и сервера.','Соблюдай установленные правила допуска, состава участников и поведения.','Не используй OOC-сведения и сторонние договорённости для обхода условий.','Карточка объясняет рамки регламента, но не содержит тактических инструкций.']}
+);
+crimeRules.splice(0,crimeRules.length,...crimeRuleNotes.map((x,i)=>({...x,date:'Сверка: 22.12.2026',id:'crime-rule-'+i})));
+govRules.splice(0,govRules.length,...govRuleNotes.map((x,i)=>({...x,date:'Сверка: 22.12.2026',id:'gov-rule-'+i})));
+
+guides.push(
+ {title:'Как выбрать правильный кодекс',icon:'⚖️',desc:'Быстрый способ понять, где искать норму для конкретной RP-ситуации.',points:['Вопрос о преступлении — начни с УК; о проступке или штрафе — с КоАП.','Порядок задержания, расследования и суда проверяй по процессуальному документу.','Вопрос о службе и обязанностях сотрудника — смотри трудовые нормы и устав фракции.','Для дорожного эпизода сопоставь КоАП с дорожными и специальными правилами.','Если задействована госорганизация, проверь общие и профильные правила одновременно.']},
+ {title:'Как разбирать статью по пунктам',icon:'🔎',desc:'Не ограничивайся названием: прочитай условия и исключения.',points:['Прочитай заголовок и все части статьи целиком.','Выдели обязательные признаки и обстоятельства, при которых норма применяется.','Проверь примечания, исключения и отсылки к другим документам.','Сопоставь только подтверждённые факты с текстом нормы.','Отдельно проверь санкцию и кто вправе принять решение.']},
+ {title:'Как составить RP-жалобу',icon:'📝',desc:'Структурированное обращение без лишних эмоций и предположений.',points:['Укажи сервер, дату и примерное время события.','Кратко опиши последовательность событий по порядку.','Назови конкретный пункт, который, по твоему мнению, был нарушен.','Приложи исходные доказательства целиком и не изменяй их смысл.','Отдели то, что ты лично видел, от выводов и предположений.']},
+ {title:'Как сохранить доказательства',icon:'🎥',desc:'Памятка по аккуратной фиксации спорной RP-ситуации.',points:['Сохраняй исходную запись или скриншот без изменений.','Не обрезай важный контекст, который предшествует спорному моменту.','Запиши сервер и примерное время, чтобы можно было найти эпизод.','Не публикуй чужие личные сведения, если они не нужны для рассмотрения.','Соблюдай срок и формат доказательств, указанные в актуальных правилах.']},
+ {title:'Как вести IC-диалог',icon:'🗣️',desc:'Понятная и спокойная коммуникация помогает сохранить RP-сцену.',points:['Обращайся к персонажу так, как это уместно по ситуации.','Не вставляй OOC-комментарии в IC-диалог.','Дай другому игроку возможность ответить и отыграть реакцию.','Не пропускай важные действия и не навязывай результат за другого участника.','Спор о трактовке правила вынеси в разрешённый канал после сцены.']},
+ {title:'Подготовка к судебному RP',icon:'🏛️',desc:'Как подготовить позицию, документы и вопросы к игровому заседанию.',points:['Пойми свою процессуальную роль: истец, ответчик, обвинитель, защитник, свидетель или судья.','Составь короткую хронологию события.','Подготовь документы и укажи, какой факт каждый из них подтверждает.','Сверь применимую статью и процессуальный порядок.','Не выдавай предположения за доказанные обстоятельства.']},
+ {title:'RP-остановка на дороге',icon:'🚦',desc:'Памятка участнику дорожной сцены в рамках игровых правил.',points:['Сохраняй последовательность сцены и общайся в рамках IC.','Уточняй основание действий персонажа и не придумывай за другого участника его реакцию.','Проверяй документы и дорожную норму только в пределах игрового функционала и роли персонажа.','Не используй OOC-информацию как основание для IC-решения.','При споре о процедуре проверь КоАП и профильные правила ГИБДД.']},
+ {title:'Медицинское RP',icon:'✚',desc:'Как сделать медицинскую сцену понятной и последовательной.',points:['Уважай роль медика и не подменяй профессиональную оценку персонажа без RP-основания.','Описывай только те действия, которые реально отыгрываются в сцене.','Не навязывай состояние или результат другому игроку.','Соблюдай профильный регламент медицинской организации.','При спорных вопросах проверь соответствующие статьи КоАП и внутренние правила.']},
+ {title:'Первые шаги новичка',icon:'🧭',desc:'Порядок знакомства с сервером без перегрузки информацией.',points:['Прочитай общие правила проекта и основные RP-термины.','Настрой имя персонажа и базовую историю, которая не противоречит сеттингу.','Познакомься с интерфейсом, чатами и правилами общения.','Перед вступлением в организацию изучи её требования и актуальный устав.','При сомнении задай спокойный вопрос в предусмотренном канале помощи.']},
+ {title:'Вступление в государственную фракцию',icon:'🏢',desc:'Что изучить до собеседования и первых смен.',points:['Уточни, идёт ли набор на выбранном сервере.','Изучи общие правила государственных организаций и профильный устав.','Разберись с субординацией, служебными чатами и оформлением документов.','Узнай, какие обязанности относятся именно к твоей должности.','Не используй полномочия, пока не изучил основания и ограничения.']},
+ {title:'Знакомство с криминальной фракцией',icon:'◇',desc:'Как заранее понять регламент организации и требования сообщества.',points:['Изучи общие правила проекта и криминальных организаций.','Уточни серверные особенности и условия участия в событиях.','Пойми, какие действия разрешены, ограничены или требуют отдельного согласования.','Не путай внутриигровую роль с поведением вне игры.','При споре сверяй правила события, территории и союза по отдельности.']},
+ {title:'Как читать санкции',icon:'📑',desc:'Почему нельзя переносить наказание из старой версии или другой статьи.',points:['Санкция относится к конкретной части статьи и её условиям.','Проверь, указаны ли предупреждение, штраф, срок или дополнительное последствие.','Не складывай наказания самостоятельно, если порядок сложения отдельно не установлен.','Учитывай смягчающие и отягчающие обстоятельства только в рамках соответствующей нормы.','Перед применением сверяй дату последней правки и сервер.']},
+ {title:'Служебные документы',icon:'📂',desc:'Базовые требования к понятному и аккуратному оформлению RP-материалов.',points:['Используй шаблон и реквизиты, предусмотренные организацией.','Проверь даты, имена персонажей, номера и последовательность событий.','Не добавляй неподтверждённые обстоятельства и не меняй смысл приложений.','Связывай документ с применимой статьёй или процедурой.','Проверь, кто имеет право подписывать или утверждать документ.']},
+ {title:'Как разрешить спор без конфликта',icon:'🤝',desc:'Нейтральный порядок действий при разногласиях между игроками.',points:['Отдели IC-конфликт от OOC-отношений.','Не переходи на личности и не провоцируй собеседника.','Спокойно назови пункт, на который опираешься.','Дай другой стороне объяснить свою позицию.','При необходимости используй штатный порядок обращения к администрации.']},
+ {title:'Как проверить серверную редакцию',icon:'🗂️',desc:'Памятка, чтобы не применить норму с другого сервера.',points:['Сначала выбери сервер в шапке сайта.','Сверь, к какому серверу относится первоисточник.','Проверь дату создания и дату последнего изменения.','Ищи отдельные дополнения, временные правила и закреплённые объявления.','Если серверная редакция не подтверждена, считай карточку общим объяснением, а не точным регламентом.']},
+ {title:'Роль лидера и старшего состава',icon:'👥',desc:'Общие принципы руководства фракцией без подмены официального устава.',points:['Доводи требования до состава понятным и одинаковым образом.','Не вводи внутренние ограничения, противоречащие правилам проекта.','Фиксируй согласования и решения, когда этого требует регламент.','Разбирай спорные ситуации беспристрастно и по фактам.','Перед изменением внутреннего порядка проверь согласование с руководством сервера.']},
+ {title:'Этика и публичные новости',icon:'📡',desc:'Памятка для игровых СМИ и публичных сообщений.',points:['Проверяй фактическую основу сообщения до публикации.','Разделяй подтверждённый факт, мнение персонажа и слух.','Не используй служебные каналы для личных конфликтов.','Учитывай правила организации и требования к оформлению материалов.','При сомнении отложи публикацию и уточни сведения.']}
+);
+
+const $=s=>document.querySelector(s);const $$=s=>[...document.querySelectorAll(s)];let currentView='home';let searchQuery='';let lawFilter='all';let govFilter='all';let koapFilter='all';
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function normalizeText(value){return String(value??'').toLocaleLowerCase('ru-RU').replace(/ё/g,'е').normalize('NFC');}
+function includesQuery(value,query){const terms=normalizeText(query).trim().split(/\s+/).filter(Boolean);const haystack=normalizeText(value);return terms.every(term=>haystack.includes(term));}
+function safeStorageGet(key){try{return window.localStorage.getItem(key);}catch(_){return null;}}
+function safeStorageSet(key,value){try{window.localStorage.setItem(key,value);return true;}catch(_){return false;}}
+function closeMobileMenu(){const nav=$('.sidebar');if(nav)nav.classList.remove('mobile-open');document.body.classList.remove('menu-open');const toggle=$('#menuToggle');if(toggle)toggle.setAttribute('aria-expanded','false');}
+function showView(name){const target=$('#view-'+name);if(!target)return;currentView=name;$$('.view').forEach(v=>v.classList.toggle('active',v===target));$$('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===name));const names={home:'Главная',laws:'Законодательство',gov:'Госфракции',crime:'Криминальные фракции',guides:'RP-справочник',sources:'Источники',search:'Результаты поиска',detail:'Материал'};$('#crumbText').textContent=names[name]||'Главная';closeMobileMenu();window.scrollTo({top:0,behavior:'smooth'});}
+function row(item,icon='📄',meta=''){return `<div class="list-row" role="button" tabindex="0" aria-label="Открыть ${esc(item.title)}" data-open="${esc(item.id||'')}"><div class="list-icon">${icon}</div><div class="list-copy"><b>${esc(item.title)}</b><p>${esc(item.desc||'')}</p></div><span class="list-meta">${esc(meta||item.updated||item.date||'')}</span><span class="arrow">↗</span></div>`}
+
+let ukFilter='all';
+function renderUkArticles(){
+ const host=$('#ukArticleGrid'); if(!host)return;
+ const items=ukArticles.filter(a=>(ukFilter==='all'||a.group===ukFilter)&&(!searchQuery||includesQuery(`${a.n} ${a.title} ${a.summary} ${a.explain} ${a.example} ${a.caution}`,searchQuery)));
+ host.innerHTML=items.length?items.map(a=>`<article class="card clickable" role="button" tabindex="0" data-ukarticle="${esc(a.id)}"><div class="card-top"><div class="card-icon">§</div><span class="tag">Статья ${esc(a.n)}</span></div><h3>${esc(a.title)}</h3><p>${esc(a.summary)}</p><div class="card-foot"><span>Расшифровка и пример</span><span class="arrow">→</span></div></article>`).join(''):'<div class="empty">По запросу разборов пока нет.</div>';
+}
+function openUkArticle(id){
+ const a=ukArticles.find(x=>x.id===id); if(!a)return;
+ detail(`Статья ${a.n}. ${a.title}`,a.summary,[],[]);
+ $('#detailContent .detail').insertAdjacentHTML('beforeend',`<h3>Расшифровка простыми словами</h3><p>${esc(a.explain)}</p><h3>Пример RP-ситуации</h3><p>${esc(a.example)}</p><h3>Наказание / правовое последствие</h3><p>${esc(a.penalty)}</p><h3>На что обратить внимание</h3><p>${esc(a.caution)}</p><p class="small-note">Внутренняя карточка RMRP WIKI. Пересказ подготовлен своими словами; полного текста статьи и неподтверждённых санкций здесь нет.</p>`);
+}
+function renderKoapArticles(){
+ const host=$('#koapArticleGrid');if(!host)return;
+ const items=koapArticles.filter(a=>(koapFilter==='all'||a.group===koapFilter)&&(!searchQuery||includesQuery(`${a.n} ${a.title} ${a.summary} ${a.explain} ${a.example}`,searchQuery)));
+ host.innerHTML=items.length?items.map(a=>`<article class="card clickable" role="button" tabindex="0" data-koaparticle="${esc(a.id)}"><div class="card-top"><div class="card-icon">§</div><span class="tag blue">Статья ${esc(a.n)}</span></div><h3>${esc(a.title)}</h3><p>${esc(a.summary)}</p><div class="card-foot"><span>${esc(koapGroupLabel(a.group))}</span><span class="arrow">→</span></div></article>`).join(''):'<div class="empty">По запросу статей КоАП не найдено.</div>';
+}
+function openKoapArticle(id){
+ const a=koapArticles.find(x=>x.id===id);if(!a)return;
+ detail(`Статья ${a.n} КоАП. ${a.title}`,a.summary,[],[]);
+ $('#detailContent .detail').insertAdjacentHTML('beforeend',`<h3>Расшифровка простыми словами</h3><p>${esc(a.explain)}</p><h3>Пример RP-ситуации</h3><p>${esc(a.example)}</p><h3>Санкция</h3><p>${esc(a.penalty)}</p><h3>Что проверить</h3><p>${esc(a.caution)}</p><p class="small-note">Внутренняя карточка RMRP WIKI. Пересказ не заменяет точную редакцию КоАП выбранного сервера.</p>`);
+}
+
+function renderLaws(){renderUkArticles();renderKoapArticles();const arr=docs.filter(d=>(lawFilter==='all'||d.type===lawFilter)&&(!searchQuery||includesQuery(`${d.title} ${d.desc} ${d.category} ${(d.points||[]).join(' ')}`,searchQuery)));$('#lawList').innerHTML=arr.length?arr.map(d=>row(d,d.icon,d.updated)).join(''):'<div class="empty">По вашему запросу ничего не найдено.</div>';}
+function renderGov(){const arr=gov.filter(g=>(govFilter==='all'||g.group===govFilter)&&(!searchQuery||includesQuery(`${g.name} ${g.desc} ${g.docs.join(' ')} ${g.duties.join(' ')}`,searchQuery)));$('#govGrid').innerHTML=arr.length?arr.map((g,i)=>`<article class="card clickable" role="button" tabindex="0" data-gov="${i}" data-name="${esc(g.name)}"><div class="card-top"><div class="card-icon">${g.icon}</div><span class="tag ${g.group==='justice'?'purple':g.group==='service'?'gold':'blue'}">${g.group==='justice'?'Юстиция':g.group==='service'?'Госслужба':'Правопорядок'}</span></div><h3>${esc(g.name)}</h3><p>${esc(g.desc)}</p><div class="card-foot"><span>Обязанности и документы</span><span class="arrow">↗</span></div></article>`).join(''):'<div class="empty">Фракции не найдены.</div>';
+ const gr=govRules.filter(x=>!searchQuery||includesQuery(`${x.title} ${x.desc} ${(x.points||[]).join(' ')}`,searchQuery));$('#govRuleList').innerHTML=gr.length?gr.map(x=>`<div class="list-row" role="button" tabindex="0" data-govrule="${govRules.indexOf(x)}"><div class="list-icon">📄</div><div class="list-copy"><b>${esc(x.title)}</b><p>${esc(x.desc)}</p></div><span class="list-meta">${esc(x.date)}</span><span class="arrow">→</span></div>`).join(''):'<div class="empty">Правила госорганизаций не найдены.</div>';
+}
+function renderCrime(){const f=crime.filter(c=>!searchQuery||includesQuery(`${c.name} ${c.desc}`,searchQuery));$('#crimeGrid').innerHTML=f.length?f.map(c=>`<article class="card clickable" role="button" tabindex="0" data-crime="${esc(c.name)}"><div class="card-top"><div class="card-icon">${c.icon}</div><span class="tag gold">Криминал</span></div><h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p><div class="card-foot"><span>Карточка организации</span><span class="arrow">→</span></div></article>`).join(''):'<div class="empty">Организации не найдены.</div>';const r=crimeRules.filter(x=>!searchQuery||includesQuery(`${x.title} ${x.desc} ${(x.points||[]).join(' ')}`,searchQuery));$('#crimeRules').innerHTML=r.length?r.map((x)=>`<div class="list-row" role="button" tabindex="0" data-crimerule="${crimeRules.indexOf(x)}"><div class="list-icon">📄</div><div class="list-copy"><b>${esc(x.title)}</b><p>${esc(x.desc)}</p></div><span class="list-meta">${esc(x.date)}</span><span class="arrow">→</span></div>`).join(''):'<div class="empty">Правила не найдены.</div>'; }
+function renderGuides(){const arr=guides.filter(x=>!searchQuery||includesQuery(`${x.title} ${x.desc} ${x.points.join(' ')}`,searchQuery));$('#guideGrid').innerHTML=arr.length?arr.map(g=>`<article class="card clickable" role="button" tabindex="0" data-guide="${esc(g.title)}"><div class="card-top"><div class="card-icon">${g.icon}</div><span class="tag purple">Гайд</span></div><h3>${esc(g.title)}</h3><p>${esc(g.desc)}</p><div class="card-foot"><span>Открыть памятку</span><span class="arrow">↗</span></div></article>`).join(''):'<div class="empty">Памятки не найдены.</div>';
+ const pr=projectRules.filter(x=>!searchQuery||includesQuery(`${x.title} ${x.desc} ${x.points.join(' ')}`,searchQuery));$('#projectRuleGrid').innerHTML=pr.length?pr.map(g=>`<article class="card clickable" role="button" tabindex="0" data-projectrule="${esc(g.id)}"><div class="card-top"><div class="card-icon">${g.icon}</div><span class="tag">Правила</span></div><h3>${esc(g.title)}</h3><p>${esc(g.desc)}</p><div class="card-foot"><span>Открыть разбор</span><span class="arrow">↗</span></div></article>`).join(''):'<div class="empty">Правила проекта не найдены.</div>';
+}
+function renderSources(){const arr=sources.filter(x=>!searchQuery||includesQuery(`${x.title} ${x.desc}`,searchQuery));$('#sourceList').innerHTML=arr.length?arr.map(x=>`<div class="list-row"><div class="list-icon">📚</div><div class="list-copy"><b>${esc(x.title)}</b><p>${esc(x.desc)}</p><p class="small-note">Источник проверки: форум RMRP • ${esc(x.date)}</p></div><span class="tag">В базе</span></div>`).join(''):'<div class="empty">Источники не найдены.</div>'; }
+function renderAll(){renderLaws();renderGov();renderCrime();renderGuides();renderSources();renderSearch();}
+function renderSearch(){if(!$('#searchResults'))return;const q=searchQuery;if(!q){$('#searchResults').innerHTML='<div class="empty">Введи запрос в строку поиска.</div>';return;}const items=[];
+ ukArticles.filter(a=>includesQuery(`${a.n} ${a.title} ${a.summary} ${a.explain} ${a.example} ${a.caution}`,q)).forEach(a=>items.push({type:'ukarticle',id:a.id,title:`Статья ${a.n}. ${a.title}`,desc:a.summary,icon:'§',meta:'УК RMRP'}));
+ koapArticles.filter(a=>includesQuery(`${a.n} ${a.title} ${a.summary} ${a.explain}`,q)).forEach(a=>items.push({type:'koaparticle',id:a.id,title:`Статья ${a.n}. ${a.title}`,desc:a.summary,icon:'§',meta:'КоАП RMRP'}));
+ docs.filter(d=>includesQuery(`${d.title} ${d.desc} ${d.category} ${(d.points||[]).join(' ')}`,q)).forEach(d=>items.push({type:'doc',id:d.id,title:d.title,desc:d.desc,icon:d.icon,meta:'Законодательство'}));
+ gov.filter(g=>includesQuery(`${g.name} ${g.desc} ${g.docs.join(' ')} ${g.duties.join(' ')}`,q)).forEach(g=>items.push({type:'gov',name:g.name,title:g.name,desc:g.desc,icon:g.icon,meta:'Госфракция'}));
+ crime.filter(c=>includesQuery(`${c.name} ${c.desc}`,q)).forEach(c=>items.push({type:'crime',title:c.name,desc:c.desc,icon:c.icon,meta:'Криминальная фракция'}));
+ crimeRules.filter(x=>includesQuery(`${x.title} ${x.desc} ${(x.points||[]).join(' ')}`,q)).forEach(x=>items.push({type:'crimerule',id:String(crimeRules.indexOf(x)),title:x.title,desc:x.desc,icon:'📄',meta:'Правила криминальных организаций'}));
+ govRules.filter(x=>includesQuery(`${x.title} ${x.desc} ${(x.points||[]).join(' ')}`,q)).forEach(x=>items.push({type:'govrule',id:String(govRules.indexOf(x)),title:x.title,desc:x.desc,icon:'📄',meta:'Правила государственных организаций'}));
+ projectRules.filter(x=>includesQuery(`${x.title} ${x.desc} ${x.points.join(' ')}`,q)).forEach(x=>items.push({type:'projectrule',id:x.id,title:x.title,desc:x.desc,icon:x.icon,meta:'Общие правила проекта'}));
+ guides.filter(g=>includesQuery(`${g.title} ${g.desc} ${g.points.join(' ')}`,q)).forEach(g=>items.push({type:'guide',title:g.title,desc:g.desc,icon:g.icon,meta:'RP-справочник'}));
+ sources.filter(x=>includesQuery(`${x.title} ${x.desc}`,q)).forEach(x=>items.push({type:'source',title:x.title,desc:x.desc,icon:'📚',meta:'Источник'}));
+ $('#searchResults').innerHTML=items.length?items.map(x=>`<div class="list-row" role="button" tabindex="0" data-search-type="${x.type}" data-search-id="${esc(x.id||x.name||x.title)}"><div class="list-icon">${x.icon}</div><div class="list-copy"><b>${esc(x.title)}</b><p>${esc(x.desc)}</p></div><span class="list-meta">${esc(x.meta)}</span><span class="arrow">↗</span></div>`).join(''):'<div class="empty">Ничего не найдено. Попробуй другое название или сокращение.</div>'; }
+let previousView='home';
+function detail(title,desc,points,links=[]){previousView=currentView;$('#detailContent').innerHTML=`<button class="btn ghost detail-back" id="backBtn">← Назад</button><div class="detail"><div class="eyebrow">RMRP WIKI • справочный материал</div><h1>${esc(title)}</h1><p>${esc(desc)}</p>${points.length?`<h3>Что важно знать</h3><ul>${points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}${links.length?`<h3>Связанные темы</h3><ul>${links.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:''}<div class="notice" style="margin-top:22px"><span class="nicon">ⓘ</span><div><b>Проверяй полную редакцию.</b><br>Карточка объясняет правило своими словами и не заменяет актуальный текст RMRP. Санкции, исключения и серверные отличия нужно сверять перед применением.</div></div></div>`;$('#backBtn').addEventListener('click',()=>showView(previousView==='detail'?'home':previousView));showView('detail');}
+function openDoc(id){const d=docs.find(x=>x.id===id);if(!d)return;detail(d.title,d.desc,d.points||[],[]);$('#detailContent .detail').insertAdjacentHTML('beforeend',`<p class="small-note">Категория: ${esc(d.category||'Документ RMRP')} • Обновление в каталоге: ${esc(d.updated||'дата не подтверждена')} • Выбранный сервер: ${esc($('#serverSelect').value)}.</p><p class="small-note">Содержание этой карточки — справочная выжимка. Дословный текст документа и неподтверждённые санкции не копируются.</p>`);}
+function openGov(name){const g=gov.find(x=>x.name===name);if(!g)return;detail(g.name,g.desc,g.duties,g.docs);}
+function openGuide(i){const g=typeof i==='string'?guides.find(x=>x.title===i):guides[i];if(!g)return;detail(g.title,g.desc,g.points,[]);}
+function openCrime(name){const c=crime.find(x=>x.name===name);if(!c)return;detail(c.name,c.desc,['Соблюдай общие правила проекта и действующий регламент организации.','Проверяй серверную редакцию, ограничения территории и правила конкретного события.','Не переноси внутриигровые правила на реальные ситуации.'],[]);}
+function openCrimeRule(i){const r=crimeRules[i];if(!r)return;detail(r.title,r.desc,r.points||['Карточка содержит общий обзор темы.'],[]);$('#detailContent .detail').insertAdjacentHTML('beforeend',`<p class="small-note">Памятка по теме правил криминальных организаций. Проверка структуры: 22.12.2026. Конкретные санкции и исключения здесь не фиксируются без проверки последней редакции.</p>`);}
+function openGovRule(i){const r=govRules[i];if(!r)return;detail(r.title,r.desc,r.points||['Карточка содержит общий обзор темы.'],[]);$('#detailContent .detail').insertAdjacentHTML('beforeend',`<p class="small-note">Памятка по правилам государственных организаций. Проверка структуры: 22.12.2026. Конкретные полномочия и санкции сверяй с актуальными документами организации.</p>`);}
+function openProjectRule(id){const r=projectRules.find(x=>x.id===id);if(!r)return;detail(r.title,r.desc,r.points,[]);$('#detailContent .detail').insertAdjacentHTML('beforeend',`<p class="small-note">Справочный пересказ общих правил проекта RMRP. Основная тема опубликована 21.09.2024; проверено 22.12.2026. Учитывай последующие изменения и объявления.</p>`);}
+
+function setSearch(q){$('#globalSearch').value=String(q??'');searchQuery=normalizeText(q).trim();renderAll();showView(searchQuery?'search':'home');}
+$('#globalSearch').addEventListener('input',e=>{searchQuery=normalizeText(e.target.value).trim();renderAll();showView(searchQuery?'search':'home');});
+$('#serverSelect').addEventListener('change',e=>{safeStorageSet('rmrp-wiki-server',e.target.value);$('#heroServer').textContent=e.target.value;$$('.server-inline').forEach(x=>x.textContent=e.target.value);});
+const saved=safeStorageGet('rmrp-wiki-server');if(saved&&[...$('#serverSelect').options].some(o=>o.value===saved))$('#serverSelect').value=saved;$('#heroServer').textContent=$('#serverSelect').value;
+$$('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.go)));
+$$('.card[data-search]').forEach(b=>b.addEventListener('click',()=>{showView('search');$('#globalSearch').focus();}));
+$('#lawFilters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;lawFilter=b.dataset.filter;$$('#lawFilters .chip').forEach(x=>x.classList.toggle('active',x===b));renderLaws();});
+$('#ukArticleFilters').addEventListener('click',e=>{const b=e.target.closest('[data-ukfilter]');if(!b)return;ukFilter=b.dataset.ukfilter;$$('#ukArticleFilters .chip').forEach(x=>x.classList.toggle('active',x===b));renderUkArticles();});
+$('#koapArticleFilters').addEventListener('click',e=>{const b=e.target.closest('[data-koapfilter]');if(!b)return;koapFilter=b.dataset.koapfilter;$$('#koapArticleFilters .chip').forEach(x=>x.classList.toggle('active',x===b));renderKoapArticles();});
+$('#govFilters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;govFilter=b.dataset.filter;$$('#govFilters .chip').forEach(x=>x.classList.toggle('active',x===b));renderGov();});
+document.addEventListener('click',e=>{const ua=e.target.closest('[data-ukarticle]');if(ua){openUkArticle(ua.dataset.ukarticle);return;}const ka=e.target.closest('[data-koaparticle]');if(ka){openKoapArticle(ka.dataset.koaparticle);return;}const pr=e.target.closest('[data-projectrule]');if(pr){openProjectRule(pr.dataset.projectrule);return;}const sr=e.target.closest('[data-search-type]');if(sr){const t=sr.dataset.searchType,id=sr.dataset.searchId;if(t==='doc')openDoc(id);else if(t==='ukarticle')openUkArticle(id);else if(t==='koaparticle')openKoapArticle(id);else if(t==='projectrule')openProjectRule(id);else if(t==='gov')openGov(id);else if(t==='crimerule')openCrimeRule(Number(id));else if(t==='govrule')openGovRule(Number(id));else if(t==='guide'){const n=guides.findIndex(x=>x.title===id);if(n>=0)openGuide(n);}else if(t==='crime')openCrime(id);else if(t==='source')showView('sources');return;}const r=e.target.closest('[data-open]');if(r&&r.dataset.open){openDoc(r.dataset.open);return;}const g=e.target.closest('[data-gov]');if(g){openGov(g.dataset.name);return;}const cr=e.target.closest('[data-crime]');if(cr){openCrime(cr.dataset.crime);return;}const crr=e.target.closest('[data-crimerule]');if(crr){openCrimeRule(Number(crr.dataset.crimerule));return;}const grr=e.target.closest('[data-govrule]');if(grr){openGovRule(Number(grr.dataset.govrule));return;}const gd=e.target.closest('[data-guide]');if(gd){openGuide(gd.dataset.guide);return;}const d=e.target.closest('[data-doc]');if(d){e.preventDefault();const doc=docs.find(x=>x.title===d.dataset.doc);if(doc)openDoc(doc.id);}});
+$('#menuToggle').addEventListener('click',()=>{const nav=$('.sidebar');const open=!nav.classList.contains('mobile-open');nav.classList.toggle('mobile-open',open);document.body.classList.toggle('menu-open',open);$('#menuToggle').setAttribute('aria-expanded',String(open));});
+document.addEventListener('click',e=>{if(document.body.classList.contains('menu-open')&&!e.target.closest('.sidebar')&&!e.target.closest('#menuToggle'))closeMobileMenu();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMobileMenu();if((e.key==='Enter'||e.key===' ')&&e.target.matches('.card.clickable[role="button"],.list-row[role="button"]')){e.preventDefault();e.target.click();}});
+renderAll();
+</script>
+</body>
+</html>
